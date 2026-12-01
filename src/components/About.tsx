@@ -11,7 +11,7 @@ export default function About() {
       <div className="max-w-5xl mx-auto">
 
         <motion.h2
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 1, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
@@ -21,7 +21,7 @@ export default function About() {
         </motion.h2>
 
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 1, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.12 }}

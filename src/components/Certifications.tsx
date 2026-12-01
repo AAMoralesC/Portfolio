@@ -51,7 +51,7 @@ export default function Certifications() {
       <div className="max-w-5xl mx-auto">
 
         <motion.h2
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 1, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.9, ease }}
@@ -76,12 +76,12 @@ export default function Certifications() {
                          bg-white/70 dark:bg-zinc-900/40 backdrop-blur-md
                          hover:-translate-y-1 hover:scale-[1.02]
                          hover:border-indigo-300 dark:hover:border-indigo-700
-                         hover:shadow-lg dark:hover:shadow-[0_16px_40px_-16px_rgba(99,102,241,0.4)]
+                         hover:shadow-lg dark:hover:shadow-[0_16px_40px_-16px_rgba(0,0,0,0.5)]
                          transition-all duration-300"
             >
               <div className="flex items-center gap-2 mb-3">
                 <IssuerIcon type={cert.issuerType} className="w-5 h-5 flex-shrink-0" />
-                <span className="text-[10px] font-semibold tracking-widest uppercase
+                <span className="text-xs font-semibold tracking-widest uppercase
                                  text-zinc-500 dark:text-zinc-400">
                   {cert.issuer}
                 </span>
@@ -89,25 +89,25 @@ export default function Certifications() {
 
               <h3 className="flex-1 text-xs sm:text-sm font-semibold leading-snug
                              text-zinc-900 dark:text-zinc-100
-                             group-hover:text-indigo-500 dark:group-hover:text-indigo-400
+                             group-hover:text-zinc-600 dark:group-hover:text-zinc-300
                              transition-colors duration-300">
                 {cert.name}
               </h3>
 
               {cert.date && (
-                <p className="mt-2 text-[11px] text-zinc-400 dark:text-zinc-500">
+                <p className="mt-2 text-xs text-zinc-400 dark:text-zinc-400">
                   {t.issued} {cert.date}
                 </p>
               )}
 
               {cert.credentialId && (
-                <p className="mt-0.5 text-[10px] font-mono text-zinc-400 dark:text-zinc-600 truncate">
+                <p className="mt-0.5 text-xs font-mono text-zinc-400 dark:text-zinc-400 truncate">
                   ID: {cert.credentialId}
                 </p>
               )}
 
               <div className="mt-2 self-start">
-                <span className="inline-flex items-center gap-1 text-[10px] font-semibold
+                <span className="inline-flex items-center gap-1 text-xs font-semibold
                                  tracking-wide uppercase px-2 py-0.5 rounded-full
                                  bg-emerald-100 text-emerald-700
                                  dark:bg-emerald-900/30 dark:text-emerald-400

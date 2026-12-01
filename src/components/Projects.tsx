@@ -35,15 +35,15 @@ function ProjectCard({
       className="flex flex-col p-6 sm:p-7 rounded-2xl h-full
                  border border-zinc-200/70 dark:border-zinc-800/80
                  bg-white/70 dark:bg-zinc-900/40 backdrop-blur-md
-                 shadow-md dark:shadow-[0_16px_48px_-16px_rgba(99,102,241,0.25)]
+                 shadow-md dark:shadow-[0_16px_48px_-16px_rgba(0,0,0,0.5)]
                  ring-1 ring-zinc-100/80 dark:ring-indigo-500/10"
     >
       {/* Badge "Próximamente" */}
       {!project.github && !project.demo && (
-        <span className="self-start mb-3 text-[10px] font-semibold tracking-widest uppercase
+        <span className="self-start mb-3 text-xs font-semibold tracking-widest uppercase
                          px-2.5 py-0.5 rounded-full
-                         bg-indigo-100 text-indigo-600
-                         dark:bg-indigo-900/40 dark:text-indigo-400
+                         bg-indigo-100 text-zinc-700 dark:text-zinc-200
+                         dark:bg-indigo-900/40 dark:text-zinc-300
                          border border-indigo-200 dark:border-indigo-800">
           {comingSoon}
         </span>
@@ -51,7 +51,7 @@ function ProjectCard({
 
       {/* Número + título */}
       <div className="flex items-start gap-3 mb-3">
-        <span className="text-3xl sm:text-4xl font-black text-zinc-300 dark:text-zinc-800
+        <span className="text-3xl sm:text-4xl font-black text-zinc-400 dark:text-zinc-500
                          leading-none select-none tabular-nums shrink-0">
           {String(index + 1).padStart(2, "0")}
         </span>
@@ -72,7 +72,7 @@ function ProjectCard({
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="text-[10px] px-2 py-0.5 rounded-full
+              className="text-xs px-2 py-0.5 rounded-full
                          bg-zinc-100 dark:bg-zinc-800
                          text-zinc-600 dark:text-zinc-400
                          border border-zinc-200 dark:border-zinc-700"
@@ -100,7 +100,7 @@ function ProjectCard({
         ) : (
           <span className="text-xs font-medium px-4 py-2 rounded-xl
                            bg-zinc-100 dark:bg-zinc-800
-                           text-zinc-400 dark:text-zinc-600
+                           text-zinc-400 dark:text-zinc-400
                            border border-zinc-200 dark:border-zinc-700
                            cursor-not-allowed select-none">
             GitHub
@@ -123,7 +123,7 @@ function ProjectCard({
         ) : (
           <span className="text-xs font-medium px-4 py-2 rounded-xl
                            border border-zinc-200 dark:border-zinc-800
-                           text-zinc-400 dark:text-zinc-600
+                           text-zinc-400 dark:text-zinc-400
                            cursor-not-allowed select-none">
             Demo
           </span>
@@ -158,7 +158,7 @@ const Projects = () => {
 
       {/* ── Encabezado ── */}
       <motion.h2
-        initial={{ opacity: 0, y: 18 }}
+        initial={{ opacity: 1, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.9, ease }}
@@ -168,7 +168,7 @@ const Projects = () => {
       </motion.h2>
 
       <motion.p
-        initial={{ opacity: 0, y: 14 }}
+        initial={{ opacity: 1, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.9, ease, delay: 0.08 }}

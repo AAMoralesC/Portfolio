@@ -32,7 +32,7 @@ export default function LanguageToggle() {
       >
         {/* Texto ES / EN */}
         <span
-          className={`text-[9px] font-bold leading-none select-none transition-colors duration-200 ${
+          className={`text-[11px] font-bold leading-none select-none transition-colors duration-200 ${
             isEN ? "text-indigo-400" : "text-amber-500"
           }`}
         >

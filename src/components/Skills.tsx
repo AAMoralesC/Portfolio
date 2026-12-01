@@ -95,14 +95,14 @@ function CategoryCard({ displayName, skills, skillNameMap }: CategoryCardProps) 
       className={`rounded-2xl border p-5 cursor-pointer select-none
                  transition-all duration-300
                  ${active
-                   ? "border-indigo-300 dark:border-indigo-700 shadow-lg dark:shadow-[0_8px_30px_-10px_rgba(99,102,241,0.3)]"
+                   ? "border-indigo-300 dark:border-indigo-700 shadow-lg"
                    : "border-zinc-200 dark:border-zinc-800"
                  }
                  bg-white/60 dark:bg-zinc-900/40`}
     >
       {/* Nombre de la categoría */}
-      <p className="text-[10px] sm:text-xs font-semibold tracking-widest
-                    text-indigo-500 dark:text-indigo-400 uppercase mb-3">
+      <p className="text-xs sm:text-xs font-semibold tracking-widest
+                    text-zinc-500 dark:text-zinc-400 uppercase mb-3">
         {displayName}
       </p>
 
@@ -133,7 +133,7 @@ export default function Skills() {
       <div className="max-w-5xl mx-auto">
 
         <motion.h2
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 1, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.9, ease }}

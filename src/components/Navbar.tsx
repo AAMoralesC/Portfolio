@@ -74,7 +74,7 @@ export default function Navbar({ containerRef }: Props) {
               <span
                 className={`transition-colors duration-200 ${
                   active === link.id
-                    ? "text-indigo-500"
+                    ? "text-zinc-900 dark:text-zinc-100"
                     : "text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white"
                 }`}
               >
@@ -163,7 +163,7 @@ export default function Navbar({ containerRef }: Props) {
                   onClick={handleMobileNav}
                   className={`px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
                     active === link.id
-                      ? "bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400"
+                      ? "bg-indigo-50 dark:bg-indigo-900/30 text-zinc-700 dark:text-zinc-200"
                       : "text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
                   }`}
                 >

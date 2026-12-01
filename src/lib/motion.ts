@@ -14,18 +14,18 @@ export const containerVariants: Variants = {
 
 /** Card individual: sube desde abajo con fade */
 export const cardVariants: Variants = {
-  hidden:  { opacity: 0, y: 24 },
+  hidden:  { opacity: 1, y: 24 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
 };
 
 /** Variante para proyectos (desplazamiento mayor) */
 export const projectCardVariants: Variants = {
-  hidden:  { opacity: 0, y: 50 },
+  hidden:  { opacity: 1, y: 50 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } },
 };
 
 /** Heading principal de sección */
 export const headingVariants: Variants = {
-  hidden:  { opacity: 0, y: 18 },
+  hidden:  { opacity: 1, y: 18 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] } },
 };

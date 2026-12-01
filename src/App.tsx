@@ -20,11 +20,6 @@ function App() {
       className="h-screen overflow-y-scroll md:snap-y md:snap-mandatory scroll-smooth relative
                  bg-white dark:bg-zinc-950 text-black dark:text-white transition-colors duration-500"
     >
-      {/* Fondo con gradiente de profundidad */}
-      <div className="pointer-events-none fixed inset-0 -z-10" aria-hidden="true">
-        <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 via-transparent to-purple-500/10 dark:from-indigo-400/10 dark:to-purple-400/10 blur-3xl" />
-      </div>
-
       {/* ThemeToggle integrado en Navbar */}
       <Navbar containerRef={scrollRef} />
 

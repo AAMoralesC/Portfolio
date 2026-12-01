@@ -44,7 +44,7 @@ export default function Contact() {
   return (
     <div className="w-full">
       <motion.h2
-        initial={{ opacity: 0, y: 18 }}
+        initial={{ opacity: 1, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.9, ease }}
@@ -54,7 +54,7 @@ export default function Contact() {
       </motion.h2>
 
       <motion.p
-        initial={{ opacity: 0, y: 14 }}
+        initial={{ opacity: 1, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.9, ease, delay: 0.08 }}
@@ -64,7 +64,7 @@ export default function Contact() {
       </motion.p>
 
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 1, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.9, ease, delay: 0.16 }}
@@ -99,7 +99,7 @@ export default function Contact() {
 
       {/* Botón volver al inicio */}
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
+        initial={{ opacity: 1, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.9, ease, delay: 0.28 }}
@@ -109,7 +109,7 @@ export default function Contact() {
           href="#hero"
           id="back-to-top"
           className="group inline-flex flex-col items-center gap-2
-                     text-xs font-medium text-zinc-400 dark:text-zinc-500
+                     text-xs font-medium text-zinc-400 dark:text-zinc-400
                      hover:text-indigo-500 dark:hover:text-indigo-400
                      transition-colors duration-300"
         >

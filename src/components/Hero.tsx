@@ -14,7 +14,7 @@ export default function Hero() {
 
           {/* ── Foto de perfil ── */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.88 }}
+            initial={{ opacity: 1, scale: 0.88 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
             className="flex justify-center md:justify-end md:order-2 flex-shrink-0"
@@ -34,7 +34,7 @@ export default function Hero() {
           {/* ── Columna de texto ── */}
           <div className="flex-1 min-w-0 md:order-1 text-center md:text-left">
             <motion.p
-              initial={{ opacity: 0, y: 10 }}
+              initial={{ opacity: 1, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               className="text-xs sm:text-sm tracking-wide text-zinc-600 dark:text-zinc-400"
@@ -43,7 +43,7 @@ export default function Hero() {
             </motion.p>
 
             <motion.h1
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 1, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
               className="mt-3 text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight"
@@ -52,7 +52,7 @@ export default function Hero() {
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 1, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.12 }}
               className="mt-4 text-sm sm:text-base md:text-lg leading-relaxed text-zinc-700 dark:text-zinc-300 max-w-2xl mx-auto md:mx-0"
@@ -61,7 +61,7 @@ export default function Hero() {
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 1, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.18 }}
               className="mt-7 flex flex-wrap gap-3 justify-center md:justify-start"
@@ -100,7 +100,7 @@ export default function Hero() {
 
             {/* Badges de tecnología */}
             <motion.div
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 1, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.24 }}
               className="mt-6 flex flex-wrap gap-2 justify-center md:justify-start"

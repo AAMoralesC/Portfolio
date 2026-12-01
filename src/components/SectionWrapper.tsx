@@ -17,11 +17,11 @@ export default function SectionWrapper({ children }: Props) {
                  px-5 sm:px-8"
     >
       <motion.div
-        initial={{ opacity: 0, y: 60, scale: 0.97 }}
+        initial={{ opacity: 1, y: 60, scale: 0.97 }}
         animate={
           isInView
             ? { opacity: 1, y: 0, scale: 1 }
-            : { opacity: 0, y: 60, scale: 0.97 }
+            : { opacity: 1, y: 60, scale: 0.97 }
         }
         transition={{
           duration: 1.0,
