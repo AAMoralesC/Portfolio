@@ -1,40 +1,32 @@
 import { useEffect, useState } from "react";
-import type { RefObject } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import logoLight from "../assets/MoralesDevDark.svg";
 import logoDark from "../assets/MoralesDevLight.svg";
 import ThemeToggle from "./ThemeToggle";
 import LanguageToggle from "./LanguageToggle";
-import { useLanguage } from "../context/LanguageContext";
-import { translations } from "../i18n/translations";
+import { useTranslations } from "../context/LanguageContext";
+import { translationsByLanguage } from "../i18n/translations";
 
-interface Props {
-  containerRef: RefObject<HTMLDivElement | null>;
-}
-
-const SECTION_IDS = translations.nav.es.map((link) => link.id);
+const SECTION_IDS = translationsByLanguage.es.nav.map((link) => link.id);
 
 // ─── Componente: Navbar ───────────────────────────────────────────────────────
 
-export default function Navbar({ containerRef }: Props) {
+export default function Navbar() {
   const [scrolled, setScrolled]     = useState(false);
   const [active, setActive]         = useState("hero");
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const { language } = useLanguage();
-  const navLinks = translations.nav[language];
+  const t = useTranslations();
+  const navLinks = t.nav;
 
   // Detecta sección activa con IntersectionObserver y estado de scroll pasivo
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
     const handleScroll = () => {
-      setScrolled(container.scrollTop > 20);
+      setScrolled(window.scrollY > 20);
     };
 
     handleScroll();
-    container.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
     const intersecting = new Set<string>();
     const observer = new IntersectionObserver(
@@ -53,7 +45,6 @@ export default function Navbar({ containerRef }: Props) {
         }
       },
       {
-        root: container,
         rootMargin: "-200px 0px 0px 0px",
         threshold: 0,
       }
@@ -65,12 +56,17 @@ export default function Navbar({ containerRef }: Props) {
     });
 
     return () => {
-      container.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("scroll", handleScroll);
       observer.disconnect();
     };
-  }, [containerRef]);
+  }, []);
 
-  const handleMobileNav = () => setMobileOpen(false);
+  const handleMobileNav = (id: string) => {
+    setMobileOpen(false);
+    requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView();
+    });
+  };
 
   return (
     <nav
@@ -83,7 +79,7 @@ export default function Navbar({ containerRef }: Props) {
       <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
 
         {/* Logo */}
-        <a href="#hero" className="flex items-center gap-3" aria-label="Inicio">
+        <a href="#hero" className="flex items-center gap-3" aria-label={t.navbar.home_aria}>
           <img src={logoDark}  className="h-9 w-auto dark:hidden"       alt="MoralesDev Logo" />
           <img src={logoLight} className="h-9 w-auto hidden dark:block" alt="MoralesDev Logo" />
         </a>
@@ -119,21 +115,23 @@ export default function Navbar({ containerRef }: Props) {
 
           {/* Toggles de tema e idioma */}
           <div className="flex items-center gap-2">
-            <LanguageToggle />
-            <ThemeToggle />
+            <LanguageToggle id="language-toggle" />
+            <ThemeToggle id="theme-toggle" />
           </div>
         </div>
 
         {/* ── Mobile: toggles + hamburguesa ── */}
         <div className="flex md:hidden items-center gap-2">
-          <LanguageToggle />
-          <ThemeToggle />
+          <LanguageToggle id="language-toggle-mobile" />
+          <ThemeToggle id="theme-toggle-mobile" />
 
           <button
             id="nav-mobile-toggle"
+            type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-label={mobileOpen ? t.navbar.close_menu : t.navbar.open_menu}
             aria-expanded={mobileOpen}
+            aria-controls="nav-mobile-menu"
             className="p-2 rounded-lg text-zinc-700 dark:text-zinc-300
                        hover:bg-zinc-100 dark:hover:bg-zinc-800
                        transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
@@ -171,6 +169,7 @@ export default function Navbar({ containerRef }: Props) {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            id="nav-mobile-menu"
             key="mobile-menu"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
@@ -186,7 +185,7 @@ export default function Navbar({ containerRef }: Props) {
                   key={link.id}
                   href={`#${link.id}`}
                   id={`nav-mobile-${link.id}`}
-                  onClick={handleMobileNav}
+                  onClick={() => handleMobileNav(link.id)}
                   className={`px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
                     active === link.id
                       ? "bg-indigo-50 dark:bg-indigo-900/30 text-zinc-700 dark:text-zinc-200"
