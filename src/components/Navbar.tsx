@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import type { RefObject } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import logoLight from "../assets/MoralesDevDark.svg";
-import logoDark from "../assets/MoralesDevLight.svg";
+import logoForDarkTheme from "../assets/MoralesDevDark.svg";
+import logoForLightTheme from "../assets/MoralesDevLight.svg";
 import ThemeToggle from "./ThemeToggle";
 import LanguageToggle from "./LanguageToggle";
+import { ThemeContext } from "../context/ThemeContext";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../i18n/translations";
 
@@ -19,8 +20,10 @@ export default function Navbar({ containerRef }: Props) {
   const [active, setActive]         = useState("hero");
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const { theme } = useContext(ThemeContext);
   const { language } = useLanguage();
   const navLinks = translations.nav[language];
+  const activeLogo = theme === "dark" ? logoForDarkTheme : logoForLightTheme;
 
   // Detecta sección activa al hacer scroll
   useEffect(() => {
@@ -58,8 +61,13 @@ export default function Navbar({ containerRef }: Props) {
 
         {/* Logo */}
         <a href="#hero" className="flex items-center gap-3" aria-label="Inicio">
-          <img src={logoDark}  className="h-9 w-auto dark:hidden"       alt="MoralesDev Logo" />
-          <img src={logoLight} className="h-9 w-auto hidden dark:block" alt="MoralesDev Logo" />
+          <img
+            src={activeLogo}
+            width={800}
+            height={143}
+            className="h-9 w-auto"
+            alt="MoralesDev Logo"
+          />
         </a>
 
         {/* ── Desktop: links + toggles ── */}
