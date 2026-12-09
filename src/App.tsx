@@ -1,4 +1,3 @@
-import { useRef } from "react";
 import { motion } from "framer-motion";
 import SectionWrapper from "./components/SectionWrapper";
 import Hero from "./components/Hero";
@@ -9,20 +8,15 @@ import Certifications from "./components/Certifications";
 import Projects from "./components/Projects";
 import Navbar from "./components/Navbar";
 import Contact from "./components/Contact";
-import { LanguageProvider, useLanguage } from "./context/LanguageContext";
-import { translations } from "./i18n/translations";
+import { LanguageProvider, useTranslations } from "./context/LanguageContext";
 import { ease } from "./lib/motion";
 
 function AppContent() {
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const { language } = useLanguage();
-  const a11y = translations.a11y[language];
-  const footer = translations.footer[language];
+  const t = useTranslations();
 
   return (
     <div
-      ref={scrollRef}
-      className="h-screen overflow-y-scroll md:snap-y md:snap-mandatory scroll-smooth relative
+      className="min-h-screen relative
                  bg-white dark:bg-zinc-950 text-black dark:text-white transition-colors duration-500"
     >
       <header>
@@ -34,11 +28,11 @@ function AppContent() {
                      focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2
                      dark:focus:ring-offset-zinc-950"
         >
-          {a11y.skip_to_content}
+          {t.a11y.skip_to_content}
         </a>
 
         {/* ThemeToggle integrado en Navbar */}
-        <Navbar containerRef={scrollRef} />
+        <Navbar />
       </header>
 
       <main id="main-content" tabIndex={-1} className="focus:outline-none">
@@ -71,7 +65,7 @@ function AppContent() {
         </SectionWrapper>
       </main>
 
-      <footer className="snap-end py-8 px-5 sm:px-8 border-t border-zinc-200/70 dark:border-zinc-800/80">
+      <footer className="py-8 px-5 sm:px-8 border-t border-zinc-200/70 dark:border-zinc-800/80">
         <motion.div
           initial={{ opacity: 1, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -110,7 +104,7 @@ function AppContent() {
                 <path d="M18 15l-6-6-6 6" />
               </svg>
             </motion.div>
-            <span>{footer.back_to_top}</span>
+            <span>{t.footer.back_to_top}</span>
           </a>
         </motion.div>
       </footer>

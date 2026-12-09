@@ -18,7 +18,7 @@ export default function SectionWrapper({ id, headingId, className, children }: P
       id={id}
       aria-labelledby={headingId}
       ref={ref}
-      className={`snap-start min-h-screen md:h-screen pt-20 pb-16 md:pb-6 flex items-center justify-start md:justify-center
+      className={`min-h-screen scroll-mt-20 pt-20 pb-16 md:py-24 flex items-center justify-start md:justify-center
                  px-5 sm:px-8 ${className ?? ""}`.trim()}
     >
       <motion.div
@@ -32,7 +32,7 @@ export default function SectionWrapper({ id, headingId, className, children }: P
           duration: 1.0,
           ease: [0.22, 1, 0.36, 1],
         }}
-        className="w-full max-w-5xl"
+        className="w-full max-w-5xl min-w-0"
       >
         {children}
       </motion.div>

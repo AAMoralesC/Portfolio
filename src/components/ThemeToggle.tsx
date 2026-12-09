@@ -1,5 +1,11 @@
 import { useContext, useId } from "react";
 import { ThemeContext } from "../context/ThemeContext";
+import { useTranslations } from "../context/LanguageContext";
+import ToggleSwitch from "./ToggleSwitch";
+
+interface ThemeToggleProps {
+  id?: string;
+}
 
 function SunIcon() {
   return (
@@ -45,38 +51,19 @@ function MoonIcon() {
   );
 }
 
-interface Props {
-  id?: string;
-}
-
-export default function ThemeToggle({ id }: Props) {
+export default function ThemeToggle({ id }: ThemeToggleProps) {
   const generatedId = useId();
   const { theme, toggleTheme } = useContext(ThemeContext);
+  const t = useTranslations();
   const isDark = theme === "dark";
 
   return (
-    <button
+    <ToggleSwitch
       id={id ?? generatedId}
-      onClick={toggleTheme}
-      aria-label={isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
-      aria-pressed={isDark}
-      title={isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
-      className="relative w-14 h-8 flex items-center
-                 bg-zinc-200 dark:bg-zinc-700
-                 rounded-full p-1
-                 transition-colors duration-300
-                 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-    >
-      <div
-        className={`w-6 h-6 rounded-full shadow-md z-10
-                    flex items-center justify-center
-                    bg-white dark:bg-zinc-900
-                    transform transition-transform duration-300 ${
-                      isDark ? "translate-x-6" : "translate-x-0"
-                    }`}
-      >
-        {isDark ? <MoonIcon /> : <SunIcon />}
-      </div>
-    </button>
+      pressed={isDark}
+      onToggle={toggleTheme}
+      label={isDark ? t.toggles.theme_dark : t.toggles.theme_light}
+      thumbContent={isDark ? <MoonIcon /> : <SunIcon />}
+    />
   );
 }
