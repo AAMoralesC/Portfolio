@@ -115,6 +115,7 @@ export default function Contact() {
           className="group inline-flex flex-col items-center gap-2
                      text-xs font-medium text-zinc-400 dark:text-zinc-400
                      hover:text-indigo-500 dark:hover:text-indigo-400
+                     focus-visible:text-indigo-500 dark:focus-visible:text-indigo-400
                      transition-colors duration-300"
         >
           <div
@@ -122,8 +123,13 @@ export default function Contact() {
                        border border-zinc-200 dark:border-zinc-700
                        group-hover:border-indigo-400 dark:group-hover:border-indigo-500
                        group-hover:bg-indigo-50 dark:group-hover:bg-indigo-900/20
-                       transition-colors duration-300${
-                         isBackToTopInView ? " motion-safe:animate-bounce-subtle" : ""
+                       group-focus-visible:border-indigo-400 dark:group-focus-visible:border-indigo-500
+                       group-focus-visible:bg-indigo-50 dark:group-focus-visible:bg-indigo-900/20
+                       motion-safe:group-hover:-translate-y-1 motion-safe:group-focus-visible:-translate-y-1
+                       transition-all duration-300${
+                         isBackToTopInView
+                           ? " motion-safe:animate-bounce-subtle group-hover:animate-none group-focus-visible:animate-none"
+                           : ""
                        }`}
           >
             <svg

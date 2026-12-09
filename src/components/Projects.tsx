@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { projects } from "../data/projects";
 import { ease } from "../lib/motion";
-import { useLanguage } from "../context/LanguageContext";
-import { translations } from "../i18n/translations";
+import { useTranslations } from "../context/LanguageContext";
+import type { TranslationSchema } from "../i18n/translations";
+import ProjectActionControl from "./ProjectActionControl";
 
 // ─── Componente: Proyectos (Carrusel 2 columnas) ──────────────────────────────
 
@@ -13,22 +14,30 @@ const slideVariants = {
   exit:  (dir: number) => ({ x: dir > 0 ? -120 : 120, opacity: 0, scale: 0.97 }),
 };
 
+const reducedSlideVariants = {
+  enter: { x: 0, opacity: 0, scale: 1 },
+  center: { x: 0, opacity: 1, scale: 1 },
+  exit: { x: 0, opacity: 0, scale: 1 },
+};
+
 // ─── Tarjeta individual ───────────────────────────────────────────────────────
 function ProjectCard({
   project,
   index,
-  language,
+  projectDescriptions,
   comingSoon,
+  unavailableLabel,
 }: {
   project: (typeof projects)[number];
   index: number;
-  language: string;
+  projectDescriptions: TranslationSchema["projectDescriptions"];
   comingSoon: string;
+  unavailableLabel: string;
 }) {
-  const descs = translations.projectDescriptions;
   const projectDesc =
-    (descs as Record<string, { es: string; en: string }>)[project.title]?.[language as "es" | "en"]
-    ?? project.description;
+    projectDescriptions[
+      project.title as keyof TranslationSchema["projectDescriptions"]
+    ] ?? project.description;
 
   return (
     <div
@@ -85,49 +94,18 @@ function ProjectCard({
 
       {/* Links */}
       <div className="flex gap-2 mt-auto">
-        {project.github ? (
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs font-medium px-4 py-2 rounded-xl
-                       bg-zinc-900 text-white hover:bg-zinc-700
-                       dark:bg-white dark:text-black dark:hover:bg-zinc-200
-                       transition-colors duration-200"
-          >
-            GitHub
-          </a>
-        ) : (
-          <span className="text-xs font-medium px-4 py-2 rounded-xl
-                           bg-zinc-100 dark:bg-zinc-800
-                           text-zinc-400 dark:text-zinc-400
-                           border border-zinc-200 dark:border-zinc-700
-                           cursor-not-allowed select-none">
-            GitHub
-          </span>
-        )}
-
-        {project.demo ? (
-          <a
-            href={project.demo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs font-medium px-4 py-2 rounded-xl
-                       border border-zinc-300 dark:border-zinc-700
-                       text-zinc-700 dark:text-zinc-300
-                       hover:bg-zinc-100 dark:hover:bg-zinc-800
-                       transition-colors duration-200"
-          >
-            Demo
-          </a>
-        ) : (
-          <span className="text-xs font-medium px-4 py-2 rounded-xl
-                           border border-zinc-200 dark:border-zinc-800
-                           text-zinc-400 dark:text-zinc-400
-                           cursor-not-allowed select-none">
-            Demo
-          </span>
-        )}
+        <ProjectActionControl
+          href={project.github}
+          label="GitHub"
+          unavailableLabel={unavailableLabel}
+          variant="primary"
+        />
+        <ProjectActionControl
+          href={project.demo}
+          label="Demo"
+          unavailableLabel={unavailableLabel}
+          variant="secondary"
+        />
       </div>
     </div>
   );
@@ -137,6 +115,9 @@ function ProjectCard({
 const Projects = () => {
   const { language } = useLanguage();
   const t = translations.projects[language];
+  const shouldReduceMotion = useReducedMotion();
+  const t = useTranslations();
+  const projectsT = t.projects;
 
   const pageSize   = 2;
   const totalPages = Math.ceil(projects.length / pageSize);
@@ -164,7 +145,7 @@ const Projects = () => {
         transition={{ duration: 0.9, ease }}
         className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight mb-3"
       >
-        {t.heading}
+        {projectsT.heading}
       </motion.h2>
 
       <motion.p
@@ -174,7 +155,7 @@ const Projects = () => {
         transition={{ duration: 0.9, ease, delay: 0.08 }}
         className="text-sm sm:text-base md:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mb-8 sm:mb-10"
       >
-        {t.subheading}
+        {projectsT.subheading}
       </motion.p>
 
       {/* ── Área de tarjetas ── */}
@@ -183,11 +164,11 @@ const Projects = () => {
           <motion.div
             key={page}
             custom={direction}
-            variants={slideVariants}
+            variants={shouldReduceMotion ? reducedSlideVariants : slideVariants}
             initial="enter"
             animate="center"
             exit="exit"
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: shouldReduceMotion ? 0.15 : 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="grid grid-cols-1 sm:grid-cols-2 gap-4"
           >
             {visible.map((project, i) => (
@@ -195,8 +176,9 @@ const Projects = () => {
                 key={project.title}
                 project={project}
                 index={page * pageSize + i}
-                language={language}
-                comingSoon={t.coming_soon}
+                projectDescriptions={t.projectDescriptions}
+                comingSoon={projectsT.coming_soon}
+                unavailableLabel={projectsT.unavailable_label}
               />
             ))}
           </motion.div>
@@ -207,8 +189,9 @@ const Projects = () => {
       <div className="flex items-center justify-between gap-4 mt-5">
 
         <button
+          type="button"
           onClick={prev}
-          aria-label="Página anterior"
+          aria-label={projectsT.prev_page}
           className="flex items-center justify-center w-10 h-10 rounded-xl
                      border border-zinc-200 dark:border-zinc-700
                      bg-white/80 dark:bg-zinc-900/60
@@ -218,7 +201,8 @@ const Projects = () => {
                      transition-all duration-200 backdrop-blur-sm"
         >
           <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none"
-               stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+               stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
+               aria-hidden="true">
             <path d="M15 18l-6-6 6-6" />
           </svg>
         </button>
@@ -227,8 +211,10 @@ const Projects = () => {
           {Array.from({ length: totalPages }).map((_, i) => (
             <button
               key={i}
+              type="button"
               onClick={() => goTo(i)}
-              aria-label={`Página ${i + 1}`}
+              aria-label={`${projectsT.page_label} ${i + 1}`}
+              aria-current={i === page ? "true" : undefined}
               className={`rounded-full transition-all duration-300
                 ${i === page
                   ? "w-6 h-2 bg-indigo-500 dark:bg-indigo-400"
@@ -239,8 +225,9 @@ const Projects = () => {
         </div>
 
         <button
+          type="button"
           onClick={next}
-          aria-label="Página siguiente"
+          aria-label={projectsT.next_page}
           className="flex items-center justify-center w-10 h-10 rounded-xl
                      border border-zinc-200 dark:border-zinc-700
                      bg-white/80 dark:bg-zinc-900/60
@@ -250,7 +237,8 @@ const Projects = () => {
                      transition-all duration-200 backdrop-blur-sm"
         >
           <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none"
-               stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+               stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
+               aria-hidden="true">
             <path d="M9 18l6-6-6-6" />
           </svg>
         </button>
