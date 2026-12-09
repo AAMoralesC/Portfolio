@@ -77,8 +77,8 @@ export default function Contact() {
             : {};
 
           const baseClasses = "flex flex-col items-start justify-center rounded-xl px-5 py-4 text-sm font-medium transition-colors";
-          const primaryClasses = "bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-white dark:text-black dark:hover:bg-zinc-200";
-          const secondaryClasses = "border border-zinc-300 text-zinc-800 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-900";
+          const primaryClasses = "bg-surface-card-primary text-white hover:bg-zinc-800 dark:text-black dark:hover:bg-zinc-200";
+          const secondaryClasses = "bg-surface-page border border-zinc-300 text-zinc-800 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-900";
 
           return (
             <a
@@ -89,7 +89,7 @@ export default function Contact() {
               className={`${baseClasses} ${item.primary ? primaryClasses : secondaryClasses}`}
             >
               <span className="font-semibold">{item.label}</span>
-              <span className={`text-xs mt-0.5 ${item.primary ? "opacity-70" : "opacity-60"}`}>
+              <span className={`text-xs mt-0.5 ${item.primary ? "text-card-primary-secondary" : "text-card-secondary"}`}>
                 {item.description}
               </span>
             </a>
@@ -109,7 +109,7 @@ export default function Contact() {
           href="#hero"
           id="back-to-top"
           className="group inline-flex flex-col items-center gap-2
-                     text-xs font-medium text-zinc-400 dark:text-zinc-400
+                     bg-surface-page text-xs font-medium text-muted
                      hover:text-indigo-500 dark:hover:text-indigo-400
                      transition-colors duration-300"
         >

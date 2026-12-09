@@ -73,7 +73,7 @@ export default function Certifications() {
               variants={cardVariants}
               className="group flex flex-col p-4 rounded-xl
                          border border-zinc-200/70 dark:border-zinc-800/80
-                         bg-white/70 dark:bg-zinc-900/40 backdrop-blur-md
+                         bg-surface-card/70 dark:bg-surface-card/40 backdrop-blur-md
                          hover:-translate-y-1 hover:scale-[1.02]
                          hover:border-indigo-300 dark:hover:border-indigo-700
                          hover:shadow-lg dark:hover:shadow-[0_16px_40px_-16px_rgba(0,0,0,0.5)]
@@ -95,13 +95,13 @@ export default function Certifications() {
               </h3>
 
               {cert.date && (
-                <p className="mt-2 text-xs text-zinc-400 dark:text-zinc-400">
+                <p className="mt-2 text-xs text-muted">
                   {t.issued} {cert.date}
                 </p>
               )}
 
               {cert.credentialId && (
-                <p className="mt-0.5 text-xs font-mono text-zinc-400 dark:text-zinc-400 truncate">
+                <p className="mt-0.5 text-xs font-mono text-muted truncate">
                   ID: {cert.credentialId}
                 </p>
               )}

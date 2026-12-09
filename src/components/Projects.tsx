@@ -34,7 +34,7 @@ function ProjectCard({
     <div
       className="flex flex-col p-6 sm:p-7 rounded-2xl h-full
                  border border-zinc-200/70 dark:border-zinc-800/80
-                 bg-white/70 dark:bg-zinc-900/40 backdrop-blur-md
+                 bg-surface-card/70 dark:bg-surface-card/40 backdrop-blur-md
                  shadow-md dark:shadow-[0_16px_48px_-16px_rgba(0,0,0,0.5)]
                  ring-1 ring-zinc-100/80 dark:ring-indigo-500/10"
     >
@@ -51,7 +51,7 @@ function ProjectCard({
 
       {/* Número + título */}
       <div className="flex items-start gap-3 mb-3">
-        <span className="text-3xl sm:text-4xl font-black text-zinc-400 dark:text-zinc-500
+        <span className="text-3xl sm:text-4xl font-black text-muted
                          leading-none select-none tabular-nums shrink-0">
           {String(index + 1).padStart(2, "0")}
         </span>
@@ -99,8 +99,8 @@ function ProjectCard({
           </a>
         ) : (
           <span className="text-xs font-medium px-4 py-2 rounded-xl
-                           bg-zinc-100 dark:bg-zinc-800
-                           text-zinc-400 dark:text-zinc-400
+                           bg-surface-disabled
+                           text-disabled
                            border border-zinc-200 dark:border-zinc-700
                            cursor-not-allowed select-none">
             GitHub
@@ -122,8 +122,9 @@ function ProjectCard({
           </a>
         ) : (
           <span className="text-xs font-medium px-4 py-2 rounded-xl
+                           bg-surface-disabled
                            border border-zinc-200 dark:border-zinc-800
-                           text-zinc-400 dark:text-zinc-400
+                           text-disabled
                            cursor-not-allowed select-none">
             Demo
           </span>
