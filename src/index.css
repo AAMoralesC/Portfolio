@@ -2,11 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Oculta la barra de scroll en todos los navegadores */
-* {
-  -ms-overflow-style: none;  /* IE / Edge antiguo */
-  scrollbar-width: none;     /* Firefox */
+html {
+  scroll-behavior: smooth;
 }
-*::-webkit-scrollbar {
-  display: none;             /* Chrome, Safari, Edge moderno */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
