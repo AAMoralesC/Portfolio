@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ease } from "../lib/motion";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../i18n/translations";
@@ -43,7 +43,7 @@ export default function Contact() {
 
   return (
     <div className="w-full">
-      <motion.h2
+      <m.h2
         initial={{ opacity: 1, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
@@ -51,9 +51,9 @@ export default function Contact() {
         className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight"
       >
         {t.heading}
-      </motion.h2>
+      </m.h2>
 
-      <motion.p
+      <m.p
         initial={{ opacity: 1, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
@@ -61,9 +61,9 @@ export default function Contact() {
         className="mt-3 text-sm sm:text-base md:text-lg text-zinc-600 dark:text-zinc-400 max-w-xl"
       >
         {t.subheading}
-      </motion.p>
+      </m.p>
 
-      <motion.div
+      <m.div
         initial={{ opacity: 1, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
@@ -95,10 +95,10 @@ export default function Contact() {
             </a>
           );
         })}
-      </motion.div>
+      </m.div>
 
       {/* Botón volver al inicio */}
-      <motion.div
+      <m.div
         initial={{ opacity: 1, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
@@ -113,7 +113,7 @@ export default function Contact() {
                      hover:text-indigo-500 dark:hover:text-indigo-400
                      transition-colors duration-300"
         >
-          <motion.div
+          <m.div
             animate={{ y: [0, -5, 0] }}
             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
             className="flex items-center justify-center w-10 h-10 rounded-full
@@ -135,10 +135,10 @@ export default function Contact() {
             >
               <path d="M18 15l-6-6-6 6" />
             </svg>
-          </motion.div>
+          </m.div>
           <span>{language === "es" ? "Volver al inicio" : "Back to top"}</span>
         </a>
-      </motion.div>
+      </m.div>
     </div>
   );
 }

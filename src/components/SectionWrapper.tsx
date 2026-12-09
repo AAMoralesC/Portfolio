@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { m, useInView } from "framer-motion";
 
 interface Props {
   children: ReactNode;
@@ -16,7 +16,7 @@ export default function SectionWrapper({ children }: Props) {
       className="md:h-full pt-20 pb-16 md:pb-6 flex items-center justify-start md:justify-center
                  px-5 sm:px-8"
     >
-      <motion.div
+      <m.div
         initial={{ opacity: 1, y: 60, scale: 0.97 }}
         animate={
           isInView
@@ -30,7 +30,7 @@ export default function SectionWrapper({ children }: Props) {
         className="w-full max-w-5xl"
       >
         {children}
-      </motion.div>
+      </m.div>
     </section>
   );
 }

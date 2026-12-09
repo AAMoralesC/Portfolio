@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import profilePhoto from "../assets/profile.jpg";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../i18n/translations";
@@ -13,7 +13,7 @@ export default function Hero() {
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8 md:gap-16">
 
           {/* ── Foto de perfil ── */}
-          <motion.div
+          <m.div
             initial={{ opacity: 1, scale: 0.88 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
@@ -29,38 +29,38 @@ export default function Hero() {
                            shadow-xl ring-4 ring-white/50 dark:ring-zinc-900/50"
               />
             </div>
-          </motion.div>
+          </m.div>
 
           {/* ── Columna de texto ── */}
           <div className="flex-1 min-w-0 md:order-1 text-center md:text-left">
-            <motion.p
+            <m.p
               initial={{ opacity: 1, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               className="text-xs sm:text-sm tracking-wide text-zinc-600 dark:text-zinc-400"
             >
               {t.subtitle}
-            </motion.p>
+            </m.p>
 
-            <motion.h1
+            <m.h1
               initial={{ opacity: 1, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
               className="mt-3 text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight"
             >
               Andrés Morales
-            </motion.h1>
+            </m.h1>
 
-            <motion.p
+            <m.p
               initial={{ opacity: 1, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.12 }}
               className="mt-4 text-sm sm:text-base md:text-lg leading-relaxed text-zinc-700 dark:text-zinc-300 max-w-2xl mx-auto md:mx-0"
             >
               {t.description}
-            </motion.p>
+            </m.p>
 
-            <motion.div
+            <m.div
               initial={{ opacity: 1, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.18 }}
@@ -96,10 +96,10 @@ export default function Hero() {
               >
                 {t.cta_contact}
               </a>
-            </motion.div>
+            </m.div>
 
             {/* Badges de tecnología */}
-            <motion.div
+            <m.div
               initial={{ opacity: 1, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.24 }}
@@ -116,7 +116,7 @@ export default function Hero() {
                   {t}
                 </span>
               ))}
-            </motion.div>
+            </m.div>
           </div>
 
         </div>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { projects } from "../data/projects";
 import { ease } from "../lib/motion";
 import { useLanguage } from "../context/LanguageContext";
@@ -157,7 +157,7 @@ const Projects = () => {
     <div className="w-full">
 
       {/* ── Encabezado ── */}
-      <motion.h2
+      <m.h2
         initial={{ opacity: 1, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
@@ -165,9 +165,9 @@ const Projects = () => {
         className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight mb-3"
       >
         {t.heading}
-      </motion.h2>
+      </m.h2>
 
-      <motion.p
+      <m.p
         initial={{ opacity: 1, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
@@ -175,12 +175,12 @@ const Projects = () => {
         className="text-sm sm:text-base md:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mb-8 sm:mb-10"
       >
         {t.subheading}
-      </motion.p>
+      </m.p>
 
       {/* ── Área de tarjetas ── */}
       <div className="relative overflow-hidden">
         <AnimatePresence mode="wait" custom={direction}>
-          <motion.div
+          <m.div
             key={page}
             custom={direction}
             variants={slideVariants}
@@ -199,7 +199,7 @@ const Projects = () => {
                 comingSoon={t.coming_soon}
               />
             ))}
-          </motion.div>
+          </m.div>
         </AnimatePresence>
       </div>
 

@@ -12,6 +12,7 @@ interface LanguageContextType {
 
 // ─── Contexto ────────────────────────────────────────────────────────────────
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const LanguageContext = createContext<LanguageContextType>({
   language: "es",
   toggleLanguage: () => {},
@@ -19,6 +20,7 @@ export const LanguageContext = createContext<LanguageContextType>({
 
 // ─── Hook de conveniencia ────────────────────────────────────────────────────
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useLanguage() {
   return useContext(LanguageContext);
 }
