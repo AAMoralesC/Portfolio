@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import type { RefObject } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import logoLight from "../assets/MoralesDevDark.svg";
 import logoDark from "../assets/MoralesDevLight.svg";
@@ -8,13 +7,9 @@ import LanguageToggle from "./LanguageToggle";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../i18n/translations";
 
-interface Props {
-  containerRef: RefObject<HTMLDivElement | null>;
-}
-
 // ─── Componente: Navbar ───────────────────────────────────────────────────────
 
-export default function Navbar({ containerRef }: Props) {
+export default function Navbar() {
   const [scrolled, setScrolled]     = useState(false);
   const [active, setActive]         = useState("hero");
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -24,27 +19,31 @@ export default function Navbar({ containerRef }: Props) {
 
   // Detecta sección activa al hacer scroll
   useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
     const handleScroll = () => {
-      setScrolled(container.scrollTop > 20);
+      setScrolled(window.scrollY > 20);
 
+      const offset = Math.min(200, Math.max(96, window.innerHeight * 0.3));
       navLinks.forEach((link) => {
         const section = document.getElementById(link.id);
         if (!section) return;
         const rect = section.getBoundingClientRect();
-        if (rect.top <= 200 && rect.bottom >= 200) {
+        if (rect.top <= offset && rect.bottom > offset) {
           setActive(link.id);
         }
       });
     };
 
-    container.addEventListener("scroll", handleScroll);
-    return () => container.removeEventListener("scroll", handleScroll);
-  }, [containerRef, navLinks]);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [navLinks]);
 
-  const handleMobileNav = () => setMobileOpen(false);
+  const handleMobileNav = (id: string) => {
+    setMobileOpen(false);
+    requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView();
+    });
+  };
 
   return (
     <nav
@@ -160,7 +159,7 @@ export default function Navbar({ containerRef }: Props) {
                   key={link.id}
                   href={`#${link.id}`}
                   id={`nav-mobile-${link.id}`}
-                  onClick={handleMobileNav}
+                  onClick={() => handleMobileNav(link.id)}
                   className={`px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
                     active === link.id
                       ? "bg-indigo-50 dark:bg-indigo-900/30 text-zinc-700 dark:text-zinc-200"
