@@ -2,8 +2,9 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { projects } from "../data/projects";
 import { ease } from "../lib/motion";
-import { useLanguage } from "../context/LanguageContext";
-import { translations } from "../i18n/translations";
+import { useTranslations } from "../context/LanguageContext";
+import type { TranslationSchema } from "../i18n/translations";
+import ProjectActionControl from "./ProjectActionControl";
 
 // ─── Componente: Proyectos (Carrusel 2 columnas) ──────────────────────────────
 
@@ -17,18 +18,20 @@ const slideVariants = {
 function ProjectCard({
   project,
   index,
-  language,
+  projectDescriptions,
   comingSoon,
+  unavailableLabel,
 }: {
   project: (typeof projects)[number];
   index: number;
-  language: string;
+  projectDescriptions: TranslationSchema["projectDescriptions"];
   comingSoon: string;
+  unavailableLabel: string;
 }) {
-  const descs = translations.projectDescriptions;
   const projectDesc =
-    (descs as Record<string, { es: string; en: string }>)[project.title]?.[language as "es" | "en"]
-    ?? project.description;
+    projectDescriptions[
+      project.title as keyof TranslationSchema["projectDescriptions"]
+    ] ?? project.description;
 
   return (
     <div
@@ -85,49 +88,18 @@ function ProjectCard({
 
       {/* Links */}
       <div className="flex gap-2 mt-auto">
-        {project.github ? (
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs font-medium px-4 py-2 rounded-xl
-                       bg-zinc-900 text-white hover:bg-zinc-700
-                       dark:bg-white dark:text-black dark:hover:bg-zinc-200
-                       transition-colors duration-200"
-          >
-            GitHub
-          </a>
-        ) : (
-          <span className="text-xs font-medium px-4 py-2 rounded-xl
-                           bg-zinc-100 dark:bg-zinc-800
-                           text-zinc-400 dark:text-zinc-400
-                           border border-zinc-200 dark:border-zinc-700
-                           cursor-not-allowed select-none">
-            GitHub
-          </span>
-        )}
-
-        {project.demo ? (
-          <a
-            href={project.demo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs font-medium px-4 py-2 rounded-xl
-                       border border-zinc-300 dark:border-zinc-700
-                       text-zinc-700 dark:text-zinc-300
-                       hover:bg-zinc-100 dark:hover:bg-zinc-800
-                       transition-colors duration-200"
-          >
-            Demo
-          </a>
-        ) : (
-          <span className="text-xs font-medium px-4 py-2 rounded-xl
-                           border border-zinc-200 dark:border-zinc-800
-                           text-zinc-400 dark:text-zinc-400
-                           cursor-not-allowed select-none">
-            Demo
-          </span>
-        )}
+        <ProjectActionControl
+          href={project.github}
+          label="GitHub"
+          unavailableLabel={unavailableLabel}
+          variant="primary"
+        />
+        <ProjectActionControl
+          href={project.demo}
+          label="Demo"
+          unavailableLabel={unavailableLabel}
+          variant="secondary"
+        />
       </div>
     </div>
   );
@@ -135,8 +107,8 @@ function ProjectCard({
 
 // ─── Carrusel principal ───────────────────────────────────────────────────────
 const Projects = () => {
-  const { language } = useLanguage();
-  const t = translations.projects[language];
+  const t = useTranslations();
+  const projectsT = t.projects;
 
   const pageSize   = 2;
   const totalPages = Math.ceil(projects.length / pageSize);
@@ -166,7 +138,7 @@ const Projects = () => {
         transition={{ duration: 0.9, ease }}
         className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight mb-3"
       >
-        {t.heading}
+        {projectsT.heading}
       </motion.h2>
 
       <motion.p
@@ -176,14 +148,14 @@ const Projects = () => {
         transition={{ duration: 0.9, ease, delay: 0.08 }}
         className="text-sm sm:text-base md:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mb-8 sm:mb-10"
       >
-        {t.subheading}
+        {projectsT.subheading}
       </motion.p>
 
       {/* ── Carrusel de proyectos ── */}
       <div
         role="region"
         aria-roledescription="carousel"
-        aria-label={t.heading}
+        aria-label={projectsT.heading}
       >
         <div
           role="status"
@@ -191,7 +163,7 @@ const Projects = () => {
           aria-atomic="true"
           className="sr-only"
         >
-          {hasInteracted ? t.page_status(page + 1, totalPages) : ""}
+          {hasInteracted ? projectsT.page_status(page + 1, totalPages) : ""}
         </div>
 
         {/* ── Área de tarjetas ── */}
@@ -212,8 +184,9 @@ const Projects = () => {
                   key={project.title}
                   project={project}
                   index={page * pageSize + i}
-                  language={language}
-                  comingSoon={t.coming_soon}
+                  projectDescriptions={t.projectDescriptions}
+                  comingSoon={projectsT.coming_soon}
+                  unavailableLabel={projectsT.unavailable_label}
                 />
               ))}
             </motion.div>
@@ -226,7 +199,7 @@ const Projects = () => {
           <button
             type="button"
             onClick={prev}
-            aria-label={t.prev_page}
+            aria-label={projectsT.prev_page}
             className="flex items-center justify-center w-10 h-10 rounded-xl
                        border border-zinc-200 dark:border-zinc-700
                        bg-white/80 dark:bg-zinc-900/60
@@ -248,7 +221,7 @@ const Projects = () => {
                 key={i}
                 type="button"
                 onClick={() => goTo(i)}
-                aria-label={t.page_label(i + 1)}
+                aria-label={`${projectsT.page_label} ${i + 1}`}
                 aria-current={i === page ? "true" : undefined}
                 className="group inline-flex items-center justify-center min-w-11 min-h-11 rounded-full
                            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500
@@ -270,7 +243,7 @@ const Projects = () => {
           <button
             type="button"
             onClick={next}
-            aria-label={t.next_page}
+            aria-label={projectsT.next_page}
             className="flex items-center justify-center w-10 h-10 rounded-xl
                        border border-zinc-200 dark:border-zinc-700
                        bg-white/80 dark:bg-zinc-900/60
