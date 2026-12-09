@@ -111,16 +111,18 @@ export default function Contact() {
           className="group inline-flex flex-col items-center gap-2
                      bg-surface-page text-xs font-medium text-muted
                      hover:text-indigo-500 dark:hover:text-indigo-400
+                     focus-visible:text-indigo-500 dark:focus-visible:text-indigo-400
                      transition-colors duration-300"
         >
-          <motion.div
-            animate={{ y: [0, -5, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+          <div
             className="flex items-center justify-center w-10 h-10 rounded-full
                        border border-zinc-200 dark:border-zinc-700
                        group-hover:border-indigo-400 dark:group-hover:border-indigo-500
                        group-hover:bg-indigo-50 dark:group-hover:bg-indigo-900/20
-                       transition-colors duration-300"
+                       group-focus-visible:border-indigo-400 dark:group-focus-visible:border-indigo-500
+                       group-focus-visible:bg-indigo-50 dark:group-focus-visible:bg-indigo-900/20
+                       motion-safe:group-hover:-translate-y-1 motion-safe:group-focus-visible:-translate-y-1
+                       transition-all duration-300"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -135,7 +137,7 @@ export default function Contact() {
             >
               <path d="M18 15l-6-6-6 6" />
             </svg>
-          </motion.div>
+          </div>
           <span>{language === "es" ? "Volver al inicio" : "Back to top"}</span>
         </a>
       </motion.div>

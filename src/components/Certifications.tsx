@@ -71,7 +71,7 @@ export default function Certifications() {
             <motion.div
               key={idx}
               variants={cardVariants}
-              className="group flex flex-col p-4 rounded-xl
+              className="group min-w-0 flex flex-col p-4 rounded-xl
                          border border-zinc-200/70 dark:border-zinc-800/80
                          bg-surface-card/70 dark:bg-surface-card/40 backdrop-blur-md
                          hover:-translate-y-1 hover:scale-[1.02]

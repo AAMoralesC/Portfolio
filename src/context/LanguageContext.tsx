@@ -1,5 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import type { ReactNode } from "react";
+import { translationsByLanguage } from "../i18n/translations";
+import type { TranslationSchema } from "../i18n/translations";
 
 // ─── Tipos ───────────────────────────────────────────────────────────────────
 
@@ -17,10 +19,15 @@ export const LanguageContext = createContext<LanguageContextType>({
   toggleLanguage: () => {},
 });
 
-// ─── Hook de conveniencia ────────────────────────────────────────────────────
+// ─── Hooks de conveniencia ───────────────────────────────────────────────────
 
 export function useLanguage() {
   return useContext(LanguageContext);
+}
+
+export function useTranslations(): TranslationSchema {
+  const { language } = useLanguage();
+  return translationsByLanguage[language];
 }
 
 // ─── Provider ────────────────────────────────────────────────────────────────
@@ -28,13 +35,14 @@ export function useLanguage() {
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>(() => {
     const saved = localStorage.getItem("language");
-    return (saved as Language) || "es";
+    return saved === "en" ? "en" : "es";
   });
 
   useEffect(() => {
     localStorage.setItem("language", language);
-    // Actualiza el atributo lang del documento para accesibilidad y SEO
+    // Actualiza el atributo lang y el título del documento para accesibilidad y SEO
     document.documentElement.setAttribute("lang", language);
+    document.title = translationsByLanguage[language].meta.title;
   }, [language]);
 
   const toggleLanguage = () => {

@@ -42,11 +42,22 @@
   }
 }
 
-/* Oculta la barra de scroll en todos los navegadores */
-* {
-  -ms-overflow-style: none;  /* IE / Edge antiguo */
-  scrollbar-width: none;     /* Firefox */
+html {
+  scroll-behavior: smooth;
 }
-*::-webkit-scrollbar {
-  display: none;             /* Chrome, Safari, Edge moderno */
+
+/* Respeta la preferencia de movimiento reducido del sistema operativo (WCAG C39) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
