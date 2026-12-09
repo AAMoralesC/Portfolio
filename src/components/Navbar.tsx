@@ -21,6 +21,7 @@ export default function Navbar({ containerRef }: Props) {
 
   const { language } = useLanguage();
   const navLinks = translations.nav[language];
+  const a11y = translations.a11y[language];
 
   // Detecta sección activa al hacer scroll
   useEffect(() => {
@@ -48,6 +49,7 @@ export default function Navbar({ containerRef }: Props) {
 
   return (
     <nav
+      aria-label={a11y.nav_label}
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
         scrolled
           ? "backdrop-blur-md bg-white/70 dark:bg-zinc-900/70 border-b border-zinc-200 dark:border-zinc-800"
@@ -69,6 +71,7 @@ export default function Navbar({ containerRef }: Props) {
               key={link.id}
               href={`#${link.id}`}
               id={`nav-${link.id}`}
+              aria-current={active === link.id ? "location" : undefined}
               className="relative pb-1.5"
             >
               <span
@@ -160,6 +163,7 @@ export default function Navbar({ containerRef }: Props) {
                   key={link.id}
                   href={`#${link.id}`}
                   id={`nav-mobile-${link.id}`}
+                  aria-current={active === link.id ? "location" : undefined}
                   onClick={handleMobileNav}
                   className={`px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
                     active === link.id

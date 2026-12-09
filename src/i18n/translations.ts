@@ -214,4 +214,25 @@ export const translations = {
       theme_light:"Switch to dark mode",
     },
   },
+
+  // ── Accesibilidad y Footer ──────────────────────────────────────────────────
+  a11y: {
+    es: {
+      skip_to_content: "Saltar al contenido principal",
+      nav_label:       "Navegación principal",
+    },
+    en: {
+      skip_to_content: "Skip to main content",
+      nav_label:       "Main navigation",
+    },
+  },
+
+  footer: {
+    es: {
+      back_to_top: "Volver al inicio",
+    },
+    en: {
+      back_to_top: "Back to top",
+    },
+  },
 } as const;

@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { useContext, useId } from "react";
 import { ThemeContext } from "../context/ThemeContext";
 
 function SunIcon() {
@@ -45,13 +45,18 @@ function MoonIcon() {
   );
 }
 
-export default function ThemeToggle() {
+interface Props {
+  id?: string;
+}
+
+export default function ThemeToggle({ id }: Props) {
+  const generatedId = useId();
   const { theme, toggleTheme } = useContext(ThemeContext);
   const isDark = theme === "dark";
 
   return (
     <button
-      id="theme-toggle"
+      id={id ?? generatedId}
       onClick={toggleTheme}
       aria-label={isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
       aria-pressed={isDark}

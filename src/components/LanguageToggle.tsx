@@ -1,17 +1,23 @@
+import { useId } from "react";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../i18n/translations";
 
 // ─── Componente: Language Toggle ─────────────────────────────────────────────
 // Switch idéntico en estilo al ThemeToggle pero para ES ↔ EN.
 
-export default function LanguageToggle() {
+interface Props {
+  id?: string;
+}
+
+export default function LanguageToggle({ id }: Props) {
+  const generatedId = useId();
   const { language, toggleLanguage } = useLanguage();
   const isEN = language === "en";
   const t = translations.toggles[language];
 
   return (
     <button
-      id="language-toggle"
+      id={id ?? generatedId}
       onClick={toggleLanguage}
       aria-label={t.lang_aria}
       title={t.lang_aria}

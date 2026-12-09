@@ -43,6 +43,7 @@ export default function Hero() {
             </motion.p>
 
             <motion.h1
+              id="hero-heading"
               initial={{ opacity: 1, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}

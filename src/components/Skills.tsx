@@ -101,10 +101,10 @@ function CategoryCard({ displayName, skills, skillNameMap }: CategoryCardProps) 
                  bg-white/60 dark:bg-zinc-900/40`}
     >
       {/* Nombre de la categoría */}
-      <p className="text-xs sm:text-xs font-semibold tracking-widest
+      <h3 className="text-xs sm:text-xs font-semibold tracking-widest
                     text-zinc-500 dark:text-zinc-400 uppercase mb-3">
         {displayName}
-      </p>
+      </h3>
 
       {/* Badges: todos se expanden y colorean al mismo tiempo */}
       <div className="flex flex-wrap gap-1.5">
@@ -129,10 +129,11 @@ export default function Skills() {
   const t = translations.skills[language];
 
   return (
-    <section className="w-full">
+    <div className="w-full">
       <div className="max-w-5xl mx-auto">
 
         <motion.h2
+          id="skills-heading"
           initial={{ opacity: 1, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -163,6 +164,6 @@ export default function Skills() {
         </motion.div>
 
       </div>
-    </section>
+    </div>
   );
 }

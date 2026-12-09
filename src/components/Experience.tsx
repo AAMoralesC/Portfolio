@@ -11,10 +11,11 @@ export default function Experience() {
   const t = translations.experience[language];
 
   return (
-    <section className="w-full">
+    <div className="w-full">
       <div className="max-w-5xl mx-auto">
 
         <motion.h2
+          id="experience-heading"
           initial={{ opacity: 1, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -99,6 +100,6 @@ export default function Experience() {
         </div>
 
       </div>
-    </section>
+    </div>
   );
 }

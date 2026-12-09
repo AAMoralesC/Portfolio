@@ -3,18 +3,23 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 
 interface Props {
+  id: string;
+  headingId: string;
+  className?: string;
   children: ReactNode;
 }
 
-export default function SectionWrapper({ children }: Props) {
+export default function SectionWrapper({ id, headingId, className, children }: Props) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
     <section
+      id={id}
+      aria-labelledby={headingId}
       ref={ref}
-      className="md:h-full pt-20 pb-16 md:pb-6 flex items-center justify-start md:justify-center
-                 px-5 sm:px-8"
+      className={`snap-start min-h-screen md:h-screen pt-20 pb-16 md:pb-6 flex items-center justify-start md:justify-center
+                 px-5 sm:px-8 ${className ?? ""}`.trim()}
     >
       <motion.div
         initial={{ opacity: 1, y: 60, scale: 0.97 }}
