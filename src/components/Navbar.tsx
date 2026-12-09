@@ -12,6 +12,8 @@ interface Props {
   containerRef: RefObject<HTMLDivElement | null>;
 }
 
+const SECTION_IDS = translations.nav.es.map((link) => link.id);
+
 // ─── Componente: Navbar ───────────────────────────────────────────────────────
 
 export default function Navbar({ containerRef }: Props) {
@@ -22,27 +24,51 @@ export default function Navbar({ containerRef }: Props) {
   const { language } = useLanguage();
   const navLinks = translations.nav[language];
 
-  // Detecta sección activa al hacer scroll
+  // Detecta sección activa con IntersectionObserver y estado de scroll pasivo
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
     const handleScroll = () => {
       setScrolled(container.scrollTop > 20);
-
-      navLinks.forEach((link) => {
-        const section = document.getElementById(link.id);
-        if (!section) return;
-        const rect = section.getBoundingClientRect();
-        if (rect.top <= 200 && rect.bottom >= 200) {
-          setActive(link.id);
-        }
-      });
     };
 
-    container.addEventListener("scroll", handleScroll);
-    return () => container.removeEventListener("scroll", handleScroll);
-  }, [containerRef, navLinks]);
+    handleScroll();
+    container.addEventListener("scroll", handleScroll, { passive: true });
+
+    const intersecting = new Set<string>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            intersecting.add(entry.target.id);
+          } else {
+            intersecting.delete(entry.target.id);
+          }
+        });
+
+        const firstVisible = SECTION_IDS.find((id) => intersecting.has(id));
+        if (firstVisible) {
+          setActive(firstVisible);
+        }
+      },
+      {
+        root: container,
+        rootMargin: "-200px 0px 0px 0px",
+        threshold: 0,
+      }
+    );
+
+    SECTION_IDS.forEach((id) => {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    });
+
+    return () => {
+      container.removeEventListener("scroll", handleScroll);
+      observer.disconnect();
+    };
+  }, [containerRef]);
 
   const handleMobileNav = () => setMobileOpen(false);
 
