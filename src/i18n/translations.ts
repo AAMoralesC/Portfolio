@@ -130,14 +130,22 @@ export const translations = {
   // ── Projects ────────────────────────────────────────────────────────────────
   projects: {
     es: {
-      heading:    "Proyectos",
-      subheading: "Algunos de mis trabajos más relevantes.",
+      heading:     "Proyectos",
+      subheading:  "Algunos de mis trabajos más relevantes.",
       coming_soon: "Próximamente",
+      prev_page:   "Página anterior",
+      next_page:   "Página siguiente",
+      page_label:  (page: number) => `Página ${page}`,
+      page_status: (page: number, total: number) => `Página ${page} de ${total}`,
     },
     en: {
-      heading:    "Projects",
-      subheading: "Some of my most relevant work.",
+      heading:     "Projects",
+      subheading:  "Some of my most relevant work.",
       coming_soon: "Coming Soon",
+      prev_page:   "Previous page",
+      next_page:   "Next page",
+      page_label:  (page: number) => `Page ${page}`,
+      page_status: (page: number, total: number) => `Page ${page} of ${total}`,
     },
   },
 

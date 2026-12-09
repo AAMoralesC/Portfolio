@@ -141,10 +141,12 @@ const Projects = () => {
   const pageSize   = 2;
   const totalPages = Math.ceil(projects.length / pageSize);
 
-  const [page, setPage]           = useState(0);
-  const [direction, setDirection] = useState(1);
+  const [page, setPage]                   = useState(0);
+  const [direction, setDirection]         = useState(1);
+  const [hasInteracted, setHasInteracted] = useState(false);
 
   const goTo = (p: number) => {
+    setHasInteracted(true);
     setDirection(p > page ? 1 : -1);
     setPage(p);
   };
@@ -177,84 +179,114 @@ const Projects = () => {
         {t.subheading}
       </motion.p>
 
-      {/* ── Área de tarjetas ── */}
-      <div className="relative overflow-hidden">
-        <AnimatePresence mode="wait" custom={direction}>
-          <motion.div
-            key={page}
-            custom={direction}
-            variants={slideVariants}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="grid grid-cols-1 sm:grid-cols-2 gap-4"
-          >
-            {visible.map((project, i) => (
-              <ProjectCard
-                key={project.title}
-                project={project}
-                index={page * pageSize + i}
-                language={language}
-                comingSoon={t.coming_soon}
-              />
-            ))}
-          </motion.div>
-        </AnimatePresence>
-      </div>
-
-      {/* ── Controles: flechas + puntos ── */}
-      <div className="flex items-center justify-between gap-4 mt-5">
-
-        <button
-          onClick={prev}
-          aria-label="Página anterior"
-          className="flex items-center justify-center w-10 h-10 rounded-xl
-                     border border-zinc-200 dark:border-zinc-700
-                     bg-white/80 dark:bg-zinc-900/60
-                     text-zinc-600 dark:text-zinc-400
-                     hover:border-indigo-400 hover:text-indigo-500
-                     dark:hover:border-indigo-500 dark:hover:text-indigo-400
-                     transition-all duration-200 backdrop-blur-sm"
+      {/* ── Carrusel de proyectos ── */}
+      <div
+        role="region"
+        aria-roledescription="carousel"
+        aria-label={t.heading}
+      >
+        <div
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          className="sr-only"
         >
-          <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none"
-               stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M15 18l-6-6 6-6" />
-          </svg>
-        </button>
-
-        <div className="flex items-center gap-2">
-          {Array.from({ length: totalPages }).map((_, i) => (
-            <button
-              key={i}
-              onClick={() => goTo(i)}
-              aria-label={`Página ${i + 1}`}
-              className={`rounded-full transition-all duration-300
-                ${i === page
-                  ? "w-6 h-2 bg-indigo-500 dark:bg-indigo-400"
-                  : "w-2 h-2 bg-zinc-300 dark:bg-zinc-600 hover:bg-zinc-400 dark:hover:bg-zinc-500"
-                }`}
-            />
-          ))}
+          {hasInteracted ? t.page_status(page + 1, totalPages) : ""}
         </div>
 
-        <button
-          onClick={next}
-          aria-label="Página siguiente"
-          className="flex items-center justify-center w-10 h-10 rounded-xl
-                     border border-zinc-200 dark:border-zinc-700
-                     bg-white/80 dark:bg-zinc-900/60
-                     text-zinc-600 dark:text-zinc-400
-                     hover:border-indigo-400 hover:text-indigo-500
-                     dark:hover:border-indigo-500 dark:hover:text-indigo-400
-                     transition-all duration-200 backdrop-blur-sm"
-        >
-          <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none"
-               stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M9 18l6-6-6-6" />
-          </svg>
-        </button>
+        {/* ── Área de tarjetas ── */}
+        <div className="relative overflow-hidden">
+          <AnimatePresence mode="wait" custom={direction}>
+            <motion.div
+              key={page}
+              custom={direction}
+              variants={slideVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+            >
+              {visible.map((project, i) => (
+                <ProjectCard
+                  key={project.title}
+                  project={project}
+                  index={page * pageSize + i}
+                  language={language}
+                  comingSoon={t.coming_soon}
+                />
+              ))}
+            </motion.div>
+          </AnimatePresence>
+        </div>
 
+        {/* ── Controles: flechas + puntos ── */}
+        <div className="flex items-center justify-between gap-4 mt-5">
+
+          <button
+            type="button"
+            onClick={prev}
+            aria-label={t.prev_page}
+            className="flex items-center justify-center w-10 h-10 rounded-xl
+                       border border-zinc-200 dark:border-zinc-700
+                       bg-white/80 dark:bg-zinc-900/60
+                       text-zinc-600 dark:text-zinc-400
+                       hover:border-indigo-400 hover:text-indigo-500
+                       dark:hover:border-indigo-500 dark:hover:text-indigo-400
+                       focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:focus-visible:ring-indigo-400
+                       transition-all duration-200 backdrop-blur-sm"
+          >
+            <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" aria-hidden="true"
+                 stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+
+          <div className="flex flex-wrap items-center justify-center gap-0">
+            {Array.from({ length: totalPages }).map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => goTo(i)}
+                aria-label={t.page_label(i + 1)}
+                aria-current={i === page ? "true" : undefined}
+                className="group inline-flex items-center justify-center min-w-11 min-h-11 rounded-full
+                           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500
+                           dark:focus-visible:ring-indigo-400 focus-visible:ring-offset-2
+                           dark:focus-visible:ring-offset-zinc-950"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`rounded-full transition-all duration-300
+                    ${i === page
+                      ? "w-6 h-2 bg-indigo-500 dark:bg-indigo-400"
+                      : "w-2 h-2 bg-zinc-300 dark:bg-zinc-600 group-hover:bg-zinc-400 dark:group-hover:bg-zinc-500"
+                    }`}
+                />
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={next}
+            aria-label={t.next_page}
+            className="flex items-center justify-center w-10 h-10 rounded-xl
+                       border border-zinc-200 dark:border-zinc-700
+                       bg-white/80 dark:bg-zinc-900/60
+                       text-zinc-600 dark:text-zinc-400
+                       hover:border-indigo-400 hover:text-indigo-500
+                       dark:hover:border-indigo-500 dark:hover:text-indigo-400
+                       focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:focus-visible:ring-indigo-400
+                       transition-all duration-200 backdrop-blur-sm"
+          >
+            <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" aria-hidden="true"
+                 stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+
+        </div>
       </div>
     </div>
   );
