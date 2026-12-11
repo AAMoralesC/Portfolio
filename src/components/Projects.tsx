@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { projects } from "../data/projects";
 import { ease } from "../lib/motion";
@@ -34,13 +34,15 @@ function ProjectCard({
   comingSoon: string;
   unavailableLabel: string;
 }) {
+  const headingId = useId();
   const projectDesc =
     projectDescriptions[
       project.title as keyof TranslationSchema["projectDescriptions"]
     ] ?? project.description;
 
   return (
-    <div
+    <article
+      aria-labelledby={headingId}
       className="flex flex-col p-6 sm:p-7 rounded-2xl h-full
                  border border-zinc-200/70 dark:border-zinc-800/80
                  bg-white/70 dark:bg-zinc-900/40 backdrop-blur-md
@@ -64,8 +66,11 @@ function ProjectCard({
                          leading-none select-none tabular-nums shrink-0">
           {String(index + 1).padStart(2, "0")}
         </span>
-        <h3 className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-zinc-100
-                       leading-tight pt-1">
+        <h3
+          id={headingId}
+          className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-zinc-100
+                     leading-tight pt-1"
+        >
           {project.title}
         </h3>
       </div>
@@ -97,24 +102,24 @@ function ProjectCard({
         <ProjectActionControl
           href={project.github}
           label="GitHub"
+          projectTitle={project.title}
           unavailableLabel={unavailableLabel}
           variant="primary"
         />
         <ProjectActionControl
           href={project.demo}
           label="Demo"
+          projectTitle={project.title}
           unavailableLabel={unavailableLabel}
           variant="secondary"
         />
       </div>
-    </div>
+    </article>
   );
 }
 
 // ─── Carrusel principal ───────────────────────────────────────────────────────
 const Projects = () => {
-  const { language } = useLanguage();
-  const t = translations.projects[language];
   const shouldReduceMotion = useReducedMotion();
   const t = useTranslations();
   const projectsT = t.projects;

@@ -1,6 +1,7 @@
 interface ProjectActionControlProps {
   href: string | null;
   label: string;
+  projectTitle: string;
   unavailableLabel: string;
   variant: "primary" | "secondary";
 }
@@ -12,6 +13,7 @@ interface ProjectActionControlProps {
 export default function ProjectActionControl({
   href,
   label,
+  projectTitle,
   unavailableLabel,
   variant,
 }: ProjectActionControlProps) {
@@ -26,6 +28,7 @@ export default function ProjectActionControl({
         href={href}
         target="_blank"
         rel="noopener noreferrer"
+        aria-label={`${label}: ${projectTitle}`}
         className={linkClasses}
       >
         {label}
@@ -42,7 +45,7 @@ export default function ProjectActionControl({
     <button
       type="button"
       disabled
-      aria-label={`${label}, ${unavailableLabel}`}
+      aria-label={`${label}: ${projectTitle}, ${unavailableLabel}`}
       className={disabledClasses}
     >
       {label}
