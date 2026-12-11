@@ -71,6 +71,7 @@ export interface TranslationSchema {
     prev_page: string;
     next_page: string;
     page_label: string;
+    page_status: (page: number, total: number) => string;
     unavailable_label: string;
   };
   projectDescriptions: {
@@ -176,6 +177,7 @@ export const translationsByLanguage: Record<Language, TranslationSchema> = {
       prev_page:         "Página anterior",
       next_page:         "Página siguiente",
       page_label:        "Página",
+      page_status:       (page: number, total: number) => `Página ${page} de ${total}`,
       unavailable_label: "no disponible",
     },
     projectDescriptions: {
@@ -284,6 +286,7 @@ export const translationsByLanguage: Record<Language, TranslationSchema> = {
       prev_page:         "Previous page",
       next_page:         "Next page",
       page_label:        "Page",
+      page_status:       (page: number, total: number) => `Page ${page} of ${total}`,
       unavailable_label: "unavailable",
     },
     projectDescriptions: {
