@@ -1,10 +1,14 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import logoLight from "../assets/MoralesDevDark.svg";
-import logoDark from "../assets/MoralesDevLight.svg";
+import logoForDarkTheme from "../assets/MoralesDevDark.svg";
+import logoForLightTheme from "../assets/MoralesDevLight.svg";
 import ThemeToggle from "./ThemeToggle";
 import LanguageToggle from "./LanguageToggle";
+import { ThemeContext } from "../context/ThemeContext";
 import { useTranslations } from "../context/LanguageContext";
+import { translationsByLanguage } from "../i18n/translations";
+
+const SECTION_IDS = translationsByLanguage.es.nav.map((link) => link.id);
 
 // ─── Componente: Navbar ───────────────────────────────────────────────────────
 
@@ -13,29 +17,52 @@ export default function Navbar() {
   const [active, setActive]         = useState("hero");
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const { theme } = useContext(ThemeContext);
   const t = useTranslations();
   const navLinks = t.nav;
+  const activeLogo = theme === "dark" ? logoForDarkTheme : logoForLightTheme;
 
-  // Detecta sección activa al hacer scroll
+  // Detecta sección activa con IntersectionObserver y estado de scroll pasivo
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
-
-      const offset = Math.min(200, Math.max(96, window.innerHeight * 0.3));
-      navLinks.forEach((link) => {
-        const section = document.getElementById(link.id);
-        if (!section) return;
-        const rect = section.getBoundingClientRect();
-        if (rect.top <= offset && rect.bottom > offset) {
-          setActive(link.id);
-        }
-      });
     };
 
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [navLinks]);
+
+    const intersecting = new Set<string>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            intersecting.add(entry.target.id);
+          } else {
+            intersecting.delete(entry.target.id);
+          }
+        });
+
+        const firstVisible = SECTION_IDS.find((id) => intersecting.has(id));
+        if (firstVisible) {
+          setActive(firstVisible);
+        }
+      },
+      {
+        rootMargin: "-200px 0px 0px 0px",
+        threshold: 0,
+      }
+    );
+
+    SECTION_IDS.forEach((id) => {
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      observer.disconnect();
+    };
+  }, []);
 
   const handleMobileNav = (id: string) => {
     setMobileOpen(false);
@@ -56,8 +83,13 @@ export default function Navbar() {
 
         {/* Logo */}
         <a href="#hero" className="flex items-center gap-3" aria-label={t.navbar.home_aria}>
-          <img src={logoDark}  className="h-9 w-auto dark:hidden"       alt="MoralesDev Logo" />
-          <img src={logoLight} className="h-9 w-auto hidden dark:block" alt="MoralesDev Logo" />
+          <img
+            src={activeLogo}
+            width={800}
+            height={143}
+            className="h-9 w-auto"
+            alt="MoralesDev Logo"
+          />
         </a>
 
         {/* ── Desktop: links + toggles ── */}
