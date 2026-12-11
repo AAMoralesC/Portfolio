@@ -132,7 +132,19 @@ const Projects = () => {
   const prev = () => goTo((page - 1 + totalPages) % totalPages);
   const next = () => goTo((page + 1) % totalPages);
 
-  const visible = projects.slice(page * pageSize, page * pageSize + pageSize);
+  const renderCards = (p: number) =>
+    projects
+      .slice(p * pageSize, p * pageSize + pageSize)
+      .map((project, i) => (
+        <ProjectCard
+          key={project.title}
+          project={project}
+          index={p * pageSize + i}
+          projectDescriptions={t.projectDescriptions}
+          comingSoon={projectsT.coming_soon}
+          unavailableLabel={projectsT.unavailable_label}
+        />
+      ));
 
   return (
     <div className="w-full">
@@ -174,30 +186,35 @@ const Projects = () => {
         </div>
 
         {/* ── Área de tarjetas ── */}
-        <div className="relative overflow-hidden">
-          <AnimatePresence mode="wait" custom={direction}>
-            <m.div
-              key={page}
-              custom={direction}
-              variants={shouldReduceMotion ? reducedSlideVariants : slideVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={{ duration: shouldReduceMotion ? 0.15 : 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="grid grid-cols-1 sm:grid-cols-2 gap-4"
-            >
-              {visible.map((project, i) => (
-                <ProjectCard
-                  key={project.title}
-                  project={project}
-                  index={page * pageSize + i}
-                  projectDescriptions={t.projectDescriptions}
-                  comingSoon={projectsT.coming_soon}
-                  unavailableLabel={projectsT.unavailable_label}
-                />
-              ))}
-            </m.div>
-          </AnimatePresence>
+        {/* Todas las páginas comparten celda: el alto lo fija la más alta, así
+            los controles no saltan al paginar. */}
+        <div className="grid overflow-hidden">
+          {Array.from({ length: totalPages }, (_, p) =>
+            p === page ? (
+              <AnimatePresence key="page" mode="wait" custom={direction}>
+                <m.div
+                  key={page}
+                  custom={direction}
+                  variants={shouldReduceMotion ? reducedSlideVariants : slideVariants}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                  transition={{ duration: shouldReduceMotion ? 0.15 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  className="[grid-area:1/1] grid grid-cols-1 sm:grid-cols-2 sm:auto-rows-fr gap-4"
+                >
+                  {renderCards(page)}
+                </m.div>
+              </AnimatePresence>
+            ) : (
+              <div
+                key={p}
+                aria-hidden="true"
+                className="[grid-area:1/1] invisible grid grid-cols-1 sm:grid-cols-2 sm:auto-rows-fr gap-4"
+              >
+                {renderCards(p)}
+              </div>
+            )
+          )}
         </div>
 
         {/* ── Controles: flechas + puntos ── */}
