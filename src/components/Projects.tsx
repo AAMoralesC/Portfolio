@@ -113,8 +113,6 @@ function ProjectCard({
 
 // ─── Carrusel principal ───────────────────────────────────────────────────────
 const Projects = () => {
-  const { language } = useLanguage();
-  const t = translations.projects[language];
   const shouldReduceMotion = useReducedMotion();
   const t = useTranslations();
   const projectsT = t.projects;
