@@ -33,7 +33,7 @@ export default function Experience() {
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.9, ease, delay: 0.1 * idx }}
               className="relative rounded-2xl border border-zinc-200 dark:border-zinc-800
-                         bg-white/70 dark:bg-zinc-900/40 backdrop-blur-md
+                         bg-white/70 dark:bg-zinc-900/40
                          p-6 sm:p-8 overflow-hidden
                          hover:border-indigo-300 dark:hover:border-indigo-700
                          hover:shadow-xl dark:hover:shadow-[0_20px_60px_-20px_rgba(0,0,0,0.5)]

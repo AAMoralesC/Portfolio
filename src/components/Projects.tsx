@@ -43,7 +43,7 @@ function ProjectCard({
     <div
       className="flex flex-col p-6 sm:p-7 rounded-2xl h-full
                  border border-zinc-200/70 dark:border-zinc-800/80
-                 bg-white/70 dark:bg-zinc-900/40 backdrop-blur-md
+                 bg-white/70 dark:bg-zinc-900/40
                  shadow-md dark:shadow-[0_16px_48px_-16px_rgba(0,0,0,0.5)]
                  ring-1 ring-zinc-100/80 dark:ring-indigo-500/10"
     >
@@ -198,7 +198,7 @@ const Projects = () => {
                      text-zinc-600 dark:text-zinc-400
                      hover:border-indigo-400 hover:text-indigo-500
                      dark:hover:border-indigo-500 dark:hover:text-indigo-400
-                     transition-all duration-200 backdrop-blur-sm"
+                     transition-all duration-200"
         >
           <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none"
                stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
@@ -234,7 +234,7 @@ const Projects = () => {
                      text-zinc-600 dark:text-zinc-400
                      hover:border-indigo-400 hover:text-indigo-500
                      dark:hover:border-indigo-500 dark:hover:text-indigo-400
-                     transition-all duration-200 backdrop-blur-sm"
+                     transition-all duration-200"
         >
           <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none"
                stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"

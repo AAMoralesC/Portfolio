@@ -73,7 +73,7 @@ export default function Certifications() {
               variants={cardVariants}
               className="group min-w-0 flex flex-col p-4 rounded-xl
                          border border-zinc-200/70 dark:border-zinc-800/80
-                         bg-white/70 dark:bg-zinc-900/40 backdrop-blur-md
+                         bg-white/70 dark:bg-zinc-900/40
                          hover:-translate-y-1 hover:scale-[1.02]
                          hover:border-indigo-300 dark:hover:border-indigo-700
                          hover:shadow-lg dark:hover:shadow-[0_16px_40px_-16px_rgba(0,0,0,0.5)]
