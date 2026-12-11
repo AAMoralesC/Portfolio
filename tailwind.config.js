@@ -23,6 +23,7 @@ export default {
         'surface-disabled': 'rgb(var(--color-surface-disabled) / <alpha-value>)',
         'surface-toggle-track': 'rgb(var(--color-surface-toggle-track) / <alpha-value>)',
         'surface-toggle-thumb': 'rgb(var(--color-surface-toggle-thumb) / <alpha-value>)',
+      },
       keyframes: {
         "bounce-subtle": {
           "0%, 100%": { transform: "translateY(0)" },
