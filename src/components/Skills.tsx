@@ -87,8 +87,7 @@ function CategoryCard({ displayName, skills, skillNameMap }: CategoryCardProps) 
   const active = pinned || hovered;
 
   return (
-    <m.div
-    <motion.button
+    <m.button
       type="button"
       variants={cardVariants}
       aria-pressed={pinned}
@@ -125,10 +124,8 @@ function CategoryCard({ displayName, skills, skillNameMap }: CategoryCardProps) 
             displayName={skillNameMap[skill.name] ?? skill.name}
           />
         ))}
-      </div>
-    </m.div>
       </span>
-    </motion.button>
+    </m.button>
   );
 }
 
