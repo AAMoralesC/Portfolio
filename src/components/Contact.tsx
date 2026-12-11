@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { m, useInView } from "framer-motion";
 import { ease } from "../lib/motion";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../i18n/translations";
@@ -8,6 +9,8 @@ import { translations } from "../i18n/translations";
 export default function Contact() {
   const { language } = useLanguage();
   const t = translations.contact[language];
+  const backToTopRef = useRef<HTMLAnchorElement>(null);
+  const isBackToTopInView = useInView(backToTopRef, { once: false });
 
   // Construye la lista de items de contacto desde las traducciones
   const contactItems = [
@@ -43,7 +46,7 @@ export default function Contact() {
 
   return (
     <div className="w-full">
-      <motion.h2
+      <m.h2
         initial={{ opacity: 1, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
@@ -51,9 +54,9 @@ export default function Contact() {
         className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight"
       >
         {t.heading}
-      </motion.h2>
+      </m.h2>
 
-      <motion.p
+      <m.p
         initial={{ opacity: 1, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
@@ -61,9 +64,9 @@ export default function Contact() {
         className="mt-3 text-sm sm:text-base md:text-lg text-zinc-600 dark:text-zinc-400 max-w-xl"
       >
         {t.subheading}
-      </motion.p>
+      </m.p>
 
-      <motion.div
+      <m.div
         initial={{ opacity: 1, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
@@ -95,10 +98,10 @@ export default function Contact() {
             </a>
           );
         })}
-      </motion.div>
+      </m.div>
 
       {/* Botón volver al inicio */}
-      <motion.div
+      <m.div
         initial={{ opacity: 1, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
@@ -106,6 +109,7 @@ export default function Contact() {
         className="mt-12 flex justify-center"
       >
         <a
+          ref={backToTopRef}
           href="#hero"
           id="back-to-top"
           className="group inline-flex flex-col items-center gap-2
@@ -115,14 +119,18 @@ export default function Contact() {
                      transition-colors duration-300"
         >
           <div
-            className="flex items-center justify-center w-10 h-10 rounded-full
+            className={`flex items-center justify-center w-10 h-10 rounded-full
                        border border-zinc-200 dark:border-zinc-700
                        group-hover:border-indigo-400 dark:group-hover:border-indigo-500
                        group-hover:bg-indigo-50 dark:group-hover:bg-indigo-900/20
                        group-focus-visible:border-indigo-400 dark:group-focus-visible:border-indigo-500
                        group-focus-visible:bg-indigo-50 dark:group-focus-visible:bg-indigo-900/20
                        motion-safe:group-hover:-translate-y-1 motion-safe:group-focus-visible:-translate-y-1
-                       transition-all duration-300"
+                       transition-all duration-300${
+                         isBackToTopInView
+                           ? " motion-safe:animate-bounce-subtle group-hover:animate-none group-focus-visible:animate-none"
+                           : ""
+                       }`}
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -140,7 +148,7 @@ export default function Contact() {
           </div>
           <span>{language === "es" ? "Volver al inicio" : "Back to top"}</span>
         </a>
-      </motion.div>
+      </m.div>
     </div>
   );
 }

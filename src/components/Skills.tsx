@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { skillCategories } from "../data/skills";
 import { containerVariants, cardVariants, ease } from "../lib/motion";
 import type { Skill, SkillIcon } from "../types";
@@ -55,7 +55,7 @@ interface SkillBadgeProps {
 
 function SkillBadge({ skill, colored, expanded, displayName }: SkillBadgeProps) {
   return (
-    <motion.span
+    <m.span
       animate={expanded ? { scale: 1.08 } : { scale: 1 }}
       transition={{ type: "spring", stiffness: 400, damping: 20 }}
       className="inline-flex items-center gap-1.5
@@ -67,7 +67,7 @@ function SkillBadge({ skill, colored, expanded, displayName }: SkillBadgeProps) 
     >
       {skill.icon && <TechIcon icon={skill.icon} colored={colored} />}
       {displayName}
-    </motion.span>
+    </m.span>
   );
 }
 
@@ -82,18 +82,25 @@ interface CategoryCardProps {
 }
 
 function CategoryCard({ displayName, skills, skillNameMap }: CategoryCardProps) {
-  const [active, setActive] = useState(false);
+  const [pinned, setPinned] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const active = pinned || hovered;
 
   return (
-    <motion.div
+    <m.button
+      type="button"
       variants={cardVariants}
-      // Desktop: hover natural
-      onHoverStart={() => setActive(true)}
-      onHoverEnd={() => setActive(false)}
-      // Mobile: tap para activar / desactivar
-      onTap={() => setActive((v) => !v)}
-      className={`rounded-2xl border p-5 cursor-pointer select-none
+      aria-pressed={pinned}
+      // Desktop: hover natural (preview sin alterar el estado fijado)
+      onHoverStart={() => setHovered(true)}
+      onHoverEnd={() => setHovered(false)}
+      // Click / teclado (Enter, Space) / tap: alterna estado fijado
+      onClick={() => setPinned((v) => !v)}
+      className={`w-full text-left flex flex-col justify-start
+                 rounded-2xl border p-5 cursor-pointer select-none
                  transition-all duration-300
+                 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500
+                 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950
                  ${active
                    ? "border-indigo-300 dark:border-indigo-700 shadow-lg"
                    : "border-zinc-200 dark:border-zinc-800"
@@ -101,13 +108,13 @@ function CategoryCard({ displayName, skills, skillNameMap }: CategoryCardProps) 
                  bg-white/60 dark:bg-zinc-900/40`}
     >
       {/* Nombre de la categoría */}
-      <p className="text-xs sm:text-xs font-semibold tracking-widest
-                    text-zinc-500 dark:text-zinc-400 uppercase mb-3">
+      <span className="block text-xs sm:text-xs font-semibold tracking-widest
+                       text-zinc-500 dark:text-zinc-400 uppercase mb-3">
         {displayName}
-      </p>
+      </span>
 
       {/* Badges: todos se expanden y colorean al mismo tiempo */}
-      <div className="flex flex-wrap gap-1.5">
+      <span className="flex flex-wrap gap-1.5">
         {skills.map((skill) => (
           <SkillBadge
             key={skill.name}
@@ -117,8 +124,8 @@ function CategoryCard({ displayName, skills, skillNameMap }: CategoryCardProps) 
             displayName={skillNameMap[skill.name] ?? skill.name}
           />
         ))}
-      </div>
-    </motion.div>
+      </span>
+    </m.button>
   );
 }
 
@@ -132,7 +139,7 @@ export default function Skills() {
     <section className="w-full">
       <div className="max-w-5xl mx-auto">
 
-        <motion.h2
+        <m.h2
           initial={{ opacity: 1, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -140,9 +147,9 @@ export default function Skills() {
           className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight"
         >
           {t.heading}
-        </motion.h2>
+        </m.h2>
 
-        <motion.div
+        <m.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -160,7 +167,7 @@ export default function Skills() {
               skillNameMap={t.skillNames as Record<string, string>}
             />
           ))}
-        </motion.div>
+        </m.div>
 
       </div>
     </section>

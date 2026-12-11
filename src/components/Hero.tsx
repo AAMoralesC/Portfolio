@@ -1,5 +1,8 @@
-import { motion } from "framer-motion";
-import profilePhoto from "../assets/profile.jpg";
+import { m } from "framer-motion";
+import profile256Jpg from "../assets/profile-256.jpg";
+import profile256Webp from "../assets/profile-256.webp";
+import profile448Jpg from "../assets/profile-448.jpg";
+import profile448Webp from "../assets/profile-448.webp";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../i18n/translations";
 
@@ -13,7 +16,7 @@ export default function Hero() {
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8 md:gap-16">
 
           {/* ── Foto de perfil ── */}
-          <motion.div
+          <m.div
             initial={{ opacity: 1, scale: 0.88 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
@@ -21,46 +24,59 @@ export default function Hero() {
           >
             <div className="relative w-32 h-32 sm:w-40 sm:h-40 md:w-56 md:h-56">
               <div className="absolute -inset-3 rounded-full bg-gradient-to-br from-indigo-500/25 via-purple-500/20 to-transparent blur-2xl" />
-              <img
-                src={profilePhoto}
-                alt={t.photo_alt}
-                className="relative w-full h-full rounded-full object-cover
-                           border-2 border-zinc-200 dark:border-zinc-700
-                           shadow-xl ring-4 ring-white/50 dark:ring-zinc-900/50"
-              />
+              <picture>
+                <source
+                  type="image/webp"
+                  srcSet={`${profile256Webp} 256w, ${profile448Webp} 448w`}
+                  sizes="(min-width: 768px) 224px, (min-width: 640px) 160px, 128px"
+                />
+                <img
+                  src={profile448Jpg}
+                  srcSet={`${profile256Jpg} 256w, ${profile448Jpg} 448w`}
+                  sizes="(min-width: 768px) 224px, (min-width: 640px) 160px, 128px"
+                  alt={t.photo_alt}
+                  width={224}
+                  height={224}
+                  decoding="async"
+                  fetchPriority="high"
+                  className="relative w-full h-full rounded-full object-cover
+                             border-2 border-zinc-200 dark:border-zinc-700
+                             shadow-xl ring-4 ring-white/50 dark:ring-zinc-900/50"
+                />
+              </picture>
             </div>
-          </motion.div>
+          </m.div>
 
           {/* ── Columna de texto ── */}
           <div className="flex-1 min-w-0 md:order-1 text-center md:text-left">
-            <motion.p
+            <m.p
               initial={{ opacity: 1, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               className="text-xs sm:text-sm tracking-wide text-zinc-600 dark:text-zinc-400"
             >
               {t.subtitle}
-            </motion.p>
+            </m.p>
 
-            <motion.h1
+            <m.h1
               initial={{ opacity: 1, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
               className="mt-3 text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight"
             >
               Andrés Morales
-            </motion.h1>
+            </m.h1>
 
-            <motion.p
+            <m.p
               initial={{ opacity: 1, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.12 }}
               className="mt-4 text-sm sm:text-base md:text-lg leading-relaxed text-zinc-700 dark:text-zinc-300 max-w-2xl mx-auto md:mx-0"
             >
               {t.description}
-            </motion.p>
+            </m.p>
 
-            <motion.div
+            <m.div
               initial={{ opacity: 1, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.18 }}
@@ -96,10 +112,10 @@ export default function Hero() {
               >
                 {t.cta_contact}
               </a>
-            </motion.div>
+            </m.div>
 
             {/* Badges de tecnología */}
-            <motion.div
+            <m.div
               initial={{ opacity: 1, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.24 }}
@@ -116,7 +132,7 @@ export default function Hero() {
                   {t}
                 </span>
               ))}
-            </motion.div>
+            </m.div>
           </div>
 
         </div>
