@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { m, AnimatePresence, useReducedMotion } from "framer-motion";
 import { projects } from "../data/projects";
 import { ease } from "../lib/motion";
 import { useTranslations } from "../context/LanguageContext";
@@ -138,7 +138,7 @@ const Projects = () => {
     <div className="w-full">
 
       {/* ── Encabezado ── */}
-      <motion.h2
+      <m.h2
         initial={{ opacity: 1, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
@@ -146,9 +146,9 @@ const Projects = () => {
         className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight mb-3"
       >
         {projectsT.heading}
-      </motion.h2>
+      </m.h2>
 
-      <motion.p
+      <m.p
         initial={{ opacity: 1, y: 14 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
@@ -156,8 +156,49 @@ const Projects = () => {
         className="text-sm sm:text-base md:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl mb-8 sm:mb-10"
       >
         {projectsT.subheading}
-      </motion.p>
+      </m.p>
 
+      {/* ── Área de tarjetas ── */}
+      <div className="relative overflow-hidden">
+        <AnimatePresence mode="wait" custom={direction}>
+          <m.div
+            key={page}
+            custom={direction}
+            variants={shouldReduceMotion ? reducedSlideVariants : slideVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{ duration: shouldReduceMotion ? 0.15 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+          >
+            {visible.map((project, i) => (
+              <ProjectCard
+                key={project.title}
+                project={project}
+                index={page * pageSize + i}
+                projectDescriptions={t.projectDescriptions}
+                comingSoon={projectsT.coming_soon}
+                unavailableLabel={projectsT.unavailable_label}
+              />
+            ))}
+          </m.div>
+        </AnimatePresence>
+      </div>
+
+      {/* ── Controles: flechas + puntos ── */}
+      <div className="flex items-center justify-between gap-4 mt-5">
+
+        <button
+          type="button"
+          onClick={prev}
+          aria-label={projectsT.prev_page}
+          className="flex items-center justify-center w-10 h-10 rounded-xl
+                     border border-zinc-200 dark:border-zinc-700
+                     bg-white/80 dark:bg-zinc-900/60
+                     text-zinc-600 dark:text-zinc-400
+                     hover:border-indigo-400 hover:text-indigo-500
+                     dark:hover:border-indigo-500 dark:hover:text-indigo-400
+                     transition-all duration-200 backdrop-blur-sm"
       {/* ── Carrusel de proyectos ── */}
       <div
         role="region"

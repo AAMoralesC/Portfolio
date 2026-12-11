@@ -1,5 +1,5 @@
 import { useContext, useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import logoForDarkTheme from "../assets/MoralesDevDark.svg";
 import logoForLightTheme from "../assets/MoralesDevLight.svg";
 import ThemeToggle from "./ThemeToggle";
@@ -111,13 +111,15 @@ export default function Navbar() {
                 {link.label}
               </span>
 
-              {active === link.id && (
-                <motion.div
-                  layoutId="navbar-underline"
-                  className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-indigo-500 rounded-full"
-                  transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                />
-              )}
+              <span
+                aria-hidden="true"
+                className={`absolute left-0 right-0 -bottom-0.5 h-[2px] bg-indigo-500 rounded-full
+                  transition-all duration-300 ease-out origin-center ${
+                    active === link.id
+                      ? "opacity-100 scale-x-100"
+                      : "opacity-0 scale-x-0"
+                  }`}
+              />
             </a>
           ))}
 
@@ -176,7 +178,7 @@ export default function Navbar() {
       {/* ── Menú móvil desplegable ── */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
+          <m.div
             id="nav-mobile-menu"
             key="mobile-menu"
             initial={{ opacity: 0, height: 0 }}
@@ -204,7 +206,7 @@ export default function Navbar() {
                 </a>
               ))}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </nav>

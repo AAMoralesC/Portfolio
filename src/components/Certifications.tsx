@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { certifications } from "../data/certifications";
 import { containerVariants, cardVariants, ease } from "../lib/motion";
 import { useLanguage } from "../context/LanguageContext";
@@ -50,7 +50,7 @@ export default function Certifications() {
     <section className="w-full">
       <div className="max-w-5xl mx-auto">
 
-        <motion.h2
+        <m.h2
           initial={{ opacity: 1, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -58,9 +58,9 @@ export default function Certifications() {
           className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight"
         >
           {t.heading}
-        </motion.h2>
+        </m.h2>
 
-        <motion.div
+        <m.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -68,7 +68,7 @@ export default function Certifications() {
           className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
         >
           {certifications.map((cert, idx) => (
-            <motion.div
+            <m.div
               key={idx}
               variants={cardVariants}
               className="group min-w-0 flex flex-col p-4 rounded-xl
@@ -118,9 +118,9 @@ export default function Certifications() {
                   {t.verified}
                 </span>
               </div>
-            </motion.div>
+            </m.div>
           ))}
-        </motion.div>
+        </m.div>
 
       </div>
     </section>

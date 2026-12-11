@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { experience } from "../data/experience";
 import { ease } from "../lib/motion";
 import { useLanguage } from "../context/LanguageContext";
@@ -14,7 +14,7 @@ export default function Experience() {
     <section className="w-full">
       <div className="max-w-5xl mx-auto">
 
-        <motion.h2
+        <m.h2
           initial={{ opacity: 1, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -22,11 +22,11 @@ export default function Experience() {
           className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight"
         >
           {t.heading}
-        </motion.h2>
+        </m.h2>
 
         <div className="mt-8 flex flex-col gap-5">
           {experience.map((item, idx) => (
-            <motion.div
+            <m.div
               key={idx}
               initial={{ opacity: 1, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -94,7 +94,7 @@ export default function Experience() {
                 </div>
 
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
 

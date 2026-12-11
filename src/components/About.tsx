@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../i18n/translations";
 
@@ -10,7 +10,7 @@ export default function About() {
     <section className="w-full">
       <div className="max-w-5xl mx-auto">
 
-        <motion.h2
+        <m.h2
           initial={{ opacity: 1, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -18,9 +18,9 @@ export default function About() {
           className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight"
         >
           {t.headline}
-        </motion.h2>
+        </m.h2>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 1, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
@@ -85,7 +85,7 @@ export default function About() {
               </div>
             </div>
           </div>
-        </motion.div>
+        </m.div>
 
       </div>
     </section>

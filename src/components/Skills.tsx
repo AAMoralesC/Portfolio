@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { skillCategories } from "../data/skills";
 import { containerVariants, cardVariants, ease } from "../lib/motion";
 import type { Skill, SkillIcon } from "../types";
@@ -55,7 +55,7 @@ interface SkillBadgeProps {
 
 function SkillBadge({ skill, colored, expanded, displayName }: SkillBadgeProps) {
   return (
-    <motion.span
+    <m.span
       animate={expanded ? { scale: 1.08 } : { scale: 1 }}
       transition={{ type: "spring", stiffness: 400, damping: 20 }}
       className="inline-flex items-center gap-1.5
@@ -67,7 +67,7 @@ function SkillBadge({ skill, colored, expanded, displayName }: SkillBadgeProps) 
     >
       {skill.icon && <TechIcon icon={skill.icon} colored={colored} />}
       {displayName}
-    </motion.span>
+    </m.span>
   );
 }
 
@@ -87,6 +87,7 @@ function CategoryCard({ displayName, skills, skillNameMap }: CategoryCardProps) 
   const active = pinned || hovered;
 
   return (
+    <m.div
     <motion.button
       type="button"
       variants={cardVariants}
@@ -124,6 +125,8 @@ function CategoryCard({ displayName, skills, skillNameMap }: CategoryCardProps) 
             displayName={skillNameMap[skill.name] ?? skill.name}
           />
         ))}
+      </div>
+    </m.div>
       </span>
     </motion.button>
   );
@@ -139,7 +142,7 @@ export default function Skills() {
     <section className="w-full">
       <div className="max-w-5xl mx-auto">
 
-        <motion.h2
+        <m.h2
           initial={{ opacity: 1, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -147,9 +150,9 @@ export default function Skills() {
           className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tight"
         >
           {t.heading}
-        </motion.h2>
+        </m.h2>
 
-        <motion.div
+        <m.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -167,7 +170,7 @@ export default function Skills() {
               skillNameMap={t.skillNames as Record<string, string>}
             />
           ))}
-        </motion.div>
+        </m.div>
 
       </div>
     </section>
