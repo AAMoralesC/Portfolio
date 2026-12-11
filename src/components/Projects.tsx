@@ -158,47 +158,6 @@ const Projects = () => {
         {projectsT.subheading}
       </m.p>
 
-      {/* ── Área de tarjetas ── */}
-      <div className="relative overflow-hidden">
-        <AnimatePresence mode="wait" custom={direction}>
-          <m.div
-            key={page}
-            custom={direction}
-            variants={shouldReduceMotion ? reducedSlideVariants : slideVariants}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            transition={{ duration: shouldReduceMotion ? 0.15 : 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="grid grid-cols-1 sm:grid-cols-2 gap-4"
-          >
-            {visible.map((project, i) => (
-              <ProjectCard
-                key={project.title}
-                project={project}
-                index={page * pageSize + i}
-                projectDescriptions={t.projectDescriptions}
-                comingSoon={projectsT.coming_soon}
-                unavailableLabel={projectsT.unavailable_label}
-              />
-            ))}
-          </m.div>
-        </AnimatePresence>
-      </div>
-
-      {/* ── Controles: flechas + puntos ── */}
-      <div className="flex items-center justify-between gap-4 mt-5">
-
-        <button
-          type="button"
-          onClick={prev}
-          aria-label={projectsT.prev_page}
-          className="flex items-center justify-center w-10 h-10 rounded-xl
-                     border border-zinc-200 dark:border-zinc-700
-                     bg-white/80 dark:bg-zinc-900/60
-                     text-zinc-600 dark:text-zinc-400
-                     hover:border-indigo-400 hover:text-indigo-500
-                     dark:hover:border-indigo-500 dark:hover:text-indigo-400
-                     transition-all duration-200 backdrop-blur-sm"
       {/* ── Carrusel de proyectos ── */}
       <div
         role="region"
@@ -217,7 +176,7 @@ const Projects = () => {
         {/* ── Área de tarjetas ── */}
         <div className="relative overflow-hidden">
           <AnimatePresence mode="wait" custom={direction}>
-            <motion.div
+            <m.div
               key={page}
               custom={direction}
               variants={shouldReduceMotion ? reducedSlideVariants : slideVariants}
@@ -237,7 +196,7 @@ const Projects = () => {
                   unavailableLabel={projectsT.unavailable_label}
                 />
               ))}
-            </motion.div>
+            </m.div>
           </AnimatePresence>
         </div>
 
