@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { projects } from "../data/projects";
 import { ease } from "../lib/motion";
 import { useTranslations } from "../context/LanguageContext";
@@ -12,6 +12,12 @@ const slideVariants = {
   enter: (dir: number) => ({ x: dir > 0 ? 120 : -120, opacity: 0, scale: 0.97 }),
   center: { x: 0, opacity: 1, scale: 1 },
   exit:  (dir: number) => ({ x: dir > 0 ? -120 : 120, opacity: 0, scale: 0.97 }),
+};
+
+const reducedSlideVariants = {
+  enter: { x: 0, opacity: 0, scale: 1 },
+  center: { x: 0, opacity: 1, scale: 1 },
+  exit: { x: 0, opacity: 0, scale: 1 },
 };
 
 // ─── Tarjeta individual ───────────────────────────────────────────────────────
@@ -107,6 +113,7 @@ function ProjectCard({
 
 // ─── Carrusel principal ───────────────────────────────────────────────────────
 const Projects = () => {
+  const shouldReduceMotion = useReducedMotion();
   const t = useTranslations();
   const projectsT = t.projects;
 
@@ -156,11 +163,11 @@ const Projects = () => {
           <motion.div
             key={page}
             custom={direction}
-            variants={slideVariants}
+            variants={shouldReduceMotion ? reducedSlideVariants : slideVariants}
             initial="enter"
             animate="center"
             exit="exit"
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: shouldReduceMotion ? 0.15 : 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="grid grid-cols-1 sm:grid-cols-2 gap-4"
           >
             {visible.map((project, i) => (

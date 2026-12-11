@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 import SectionWrapper from "./components/SectionWrapper";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -79,16 +79,18 @@ function AppContent() {
             className="group inline-flex flex-col items-center gap-2
                        text-xs font-medium text-zinc-400 dark:text-zinc-400
                        hover:text-indigo-500 dark:hover:text-indigo-400
+                       focus-visible:text-indigo-500 dark:focus-visible:text-indigo-400
                        transition-colors duration-300"
           >
-            <motion.div
-              animate={{ y: [0, -5, 0] }}
-              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+            <div
               className="flex items-center justify-center w-10 h-10 rounded-full
                          border border-zinc-200 dark:border-zinc-700
                          group-hover:border-indigo-400 dark:group-hover:border-indigo-500
                          group-hover:bg-indigo-50 dark:group-hover:bg-indigo-900/20
-                         transition-colors duration-300"
+                         group-focus-visible:border-indigo-400 dark:group-focus-visible:border-indigo-500
+                         group-focus-visible:bg-indigo-50 dark:group-focus-visible:bg-indigo-900/20
+                         motion-safe:group-hover:-translate-y-1 motion-safe:group-focus-visible:-translate-y-1
+                         transition-all duration-300"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -103,7 +105,7 @@ function AppContent() {
               >
                 <path d="M18 15l-6-6-6 6" />
               </svg>
-            </motion.div>
+            </div>
             <span>{t.footer.back_to_top}</span>
           </a>
         </motion.div>
@@ -114,9 +116,11 @@ function AppContent() {
 
 function App() {
   return (
-    <LanguageProvider>
-      <AppContent />
-    </LanguageProvider>
+    <MotionConfig reducedMotion="user">
+      <LanguageProvider>
+        <AppContent />
+      </LanguageProvider>
+    </MotionConfig>
   );
 }
 
