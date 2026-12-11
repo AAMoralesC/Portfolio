@@ -31,13 +31,13 @@ function App() {
             {/* ThemeToggle integrado en Navbar */}
             <Navbar />
 
-            <div id="hero" className="min-h-screen scroll-mt-20">
+            <div id="hero" tabIndex={-1} className="min-h-screen scroll-mt-20 focus:outline-none">
               <SectionWrapper>
                 <Hero />
               </SectionWrapper>
             </div>
 
-            <div id="about" className="min-h-screen scroll-mt-20">
+            <div id="about" tabIndex={-1} className="min-h-screen scroll-mt-20 focus:outline-none">
               <Suspense fallback={sectionFallback}>
                 <SectionWrapper>
                   <About />
@@ -45,7 +45,7 @@ function App() {
               </Suspense>
             </div>
 
-            <div id="experience" className="min-h-screen scroll-mt-20">
+            <div id="experience" tabIndex={-1} className="min-h-screen scroll-mt-20 focus:outline-none">
               <Suspense fallback={sectionFallback}>
                 <SectionWrapper>
                   <Experience />
@@ -53,7 +53,7 @@ function App() {
               </Suspense>
             </div>
 
-            <div id="skills" className="min-h-screen scroll-mt-20">
+            <div id="skills" tabIndex={-1} className="min-h-screen scroll-mt-20 focus:outline-none">
               <Suspense fallback={sectionFallback}>
                 <SectionWrapper>
                   <Skills />
@@ -61,7 +61,7 @@ function App() {
               </Suspense>
             </div>
 
-            <div id="certifications" className="min-h-screen scroll-mt-20">
+            <div id="certifications" tabIndex={-1} className="min-h-screen scroll-mt-20 focus:outline-none">
               <Suspense fallback={sectionFallback}>
                 <SectionWrapper>
                   <Certifications />
@@ -69,7 +69,7 @@ function App() {
               </Suspense>
             </div>
 
-            <div id="projects" className="min-h-screen scroll-mt-20">
+            <div id="projects" tabIndex={-1} className="min-h-screen scroll-mt-20 focus:outline-none">
               <Suspense fallback={sectionFallback}>
                 <SectionWrapper>
                   <Projects />
@@ -77,7 +77,7 @@ function App() {
               </Suspense>
             </div>
 
-            <div id="contact" className="min-h-screen scroll-mt-20">
+            <div id="contact" tabIndex={-1} className="min-h-screen scroll-mt-20 focus:outline-none">
               <Suspense fallback={sectionFallback}>
                 <SectionWrapper>
                   <Contact />

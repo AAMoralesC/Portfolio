@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from "react";
+import { useCallback, useContext, useEffect, useRef, useState, type MouseEvent } from "react";
 import { m, AnimatePresence } from "framer-motion";
 import logoForDarkTheme from "../assets/MoralesDevDark.svg";
 import logoForLightTheme from "../assets/MoralesDevLight.svg";
@@ -6,6 +6,7 @@ import ThemeToggle from "./ThemeToggle";
 import LanguageToggle from "./LanguageToggle";
 import { ThemeContext } from "../context/ThemeContext";
 import { useTranslations } from "../context/LanguageContext";
+import { useDisclosureFocus } from "../hooks/useDisclosureFocus";
 import { translationsByLanguage } from "../i18n/translations";
 
 const SECTION_IDS = translationsByLanguage.es.nav.map((link) => link.id);
@@ -16,6 +17,20 @@ export default function Navbar() {
   const [scrolled, setScrolled]     = useState(false);
   const [active, setActive]         = useState("hero");
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const mobileToggleRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuRef   = useRef<HTMLDivElement>(null);
+
+  const closeMobileMenu = useCallback(() => {
+    setMobileOpen(false);
+  }, []);
+
+  useDisclosureFocus({
+    isOpen: mobileOpen,
+    onClose: closeMobileMenu,
+    triggerRef: mobileToggleRef,
+    panelRef: mobileMenuRef,
+  });
 
   const { theme } = useContext(ThemeContext);
   const t = useTranslations();
@@ -64,11 +79,21 @@ export default function Navbar() {
     };
   }, []);
 
-  const handleMobileNav = (id: string) => {
+  const handleMobileNav = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
+    event.preventDefault();
     setMobileOpen(false);
-    requestAnimationFrame(() => {
-      document.getElementById(id)?.scrollIntoView();
-    });
+
+    const target = document.getElementById(id);
+    if (!target) return;
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    window.setTimeout(() => {
+      target.scrollIntoView({
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
+      target.focus({ preventScroll: true });
+    }, 0);
   };
 
   return (
@@ -136,6 +161,7 @@ export default function Navbar() {
           <ThemeToggle id="theme-toggle-mobile" />
 
           <button
+            ref={mobileToggleRef}
             id="nav-mobile-toggle"
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
@@ -179,6 +205,7 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <m.div
+            ref={mobileMenuRef}
             id="nav-mobile-menu"
             key="mobile-menu"
             initial={{ opacity: 0, height: 0 }}
@@ -195,8 +222,8 @@ export default function Navbar() {
                   key={link.id}
                   href={`#${link.id}`}
                   id={`nav-mobile-${link.id}`}
-                  onClick={() => handleMobileNav(link.id)}
-                  className={`px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
+                  onClick={(event) => handleMobileNav(event, link.id)}
+                  className={`px-4 py-3 rounded-xl text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                     active === link.id
                       ? "bg-indigo-50 dark:bg-indigo-900/30 text-zinc-700 dark:text-zinc-200"
                       : "text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
