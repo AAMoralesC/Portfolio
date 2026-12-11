@@ -3,6 +3,7 @@ import { certifications } from "../data/certifications";
 import { containerVariants, cardVariants, ease } from "../lib/motion";
 import { useLanguage } from "../context/LanguageContext";
 import { translations } from "../i18n/translations";
+import LocalizedText from "./LocalizedText";
 
 // --- Componente: Certificaciones ---------------------------------------------
 
@@ -87,16 +88,20 @@ export default function Certifications() {
                 </span>
               </div>
 
-              <h3 className="flex-1 text-xs sm:text-sm font-semibold leading-snug
-                             text-zinc-900 dark:text-zinc-100
-                             group-hover:text-zinc-600 dark:group-hover:text-zinc-300
-                             transition-colors duration-300">
-                {cert.name}
-              </h3>
+              <LocalizedText
+                as="h3"
+                lang={cert.name.lang}
+                className="flex-1 text-xs sm:text-sm font-semibold leading-snug
+                           text-zinc-900 dark:text-zinc-100
+                           group-hover:text-zinc-600 dark:group-hover:text-zinc-300
+                           transition-colors duration-300"
+              >
+                {cert.name.text}
+              </LocalizedText>
 
               {cert.date && (
                 <p className="mt-2 text-xs text-zinc-400 dark:text-zinc-400">
-                  {t.issued} {cert.date}
+                  {t.issued} {cert.date[language]}
                 </p>
               )}
 

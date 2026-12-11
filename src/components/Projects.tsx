@@ -2,7 +2,8 @@ import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { projects } from "../data/projects";
 import { ease } from "../lib/motion";
-import { useTranslations } from "../context/LanguageContext";
+import { useLanguage, useTranslations } from "../context/LanguageContext";
+import type { Language } from "../context/LanguageContext";
 import type { TranslationSchema } from "../i18n/translations";
 import ProjectActionControl from "./ProjectActionControl";
 
@@ -24,12 +25,14 @@ const reducedSlideVariants = {
 function ProjectCard({
   project,
   index,
+  language,
   projectDescriptions,
   comingSoon,
   unavailableLabel,
 }: {
   project: (typeof projects)[number];
   index: number;
+  language: Language;
   projectDescriptions: TranslationSchema["projectDescriptions"];
   comingSoon: string;
   unavailableLabel: string;
@@ -78,17 +81,21 @@ function ProjectCard({
       {/* Tags */}
       {project.tags.length > 0 && (
         <div className="flex flex-wrap gap-1.5 mb-5">
-          {project.tags.map((tag) => (
-            <span
-              key={tag}
-              className="text-xs px-2 py-0.5 rounded-full
-                         bg-zinc-100 dark:bg-zinc-800
-                         text-zinc-600 dark:text-zinc-400
-                         border border-zinc-200 dark:border-zinc-700"
-            >
-              {tag}
-            </span>
-          ))}
+          {project.tags.map((tag) => {
+            const label = typeof tag === "string" ? tag : tag[language];
+            const key = typeof tag === "string" ? tag : tag.es;
+            return (
+              <span
+                key={key}
+                className="text-xs px-2 py-0.5 rounded-full
+                           bg-zinc-100 dark:bg-zinc-800
+                           text-zinc-600 dark:text-zinc-400
+                           border border-zinc-200 dark:border-zinc-700"
+              >
+                {label}
+              </span>
+            );
+          })}
         </div>
       )}
 
@@ -114,7 +121,6 @@ function ProjectCard({
 // ─── Carrusel principal ───────────────────────────────────────────────────────
 const Projects = () => {
   const { language } = useLanguage();
-  const t = translations.projects[language];
   const shouldReduceMotion = useReducedMotion();
   const t = useTranslations();
   const projectsT = t.projects;
@@ -176,6 +182,7 @@ const Projects = () => {
                 key={project.title}
                 project={project}
                 index={page * pageSize + i}
+                language={language}
                 projectDescriptions={t.projectDescriptions}
                 comingSoon={projectsT.coming_soon}
                 unavailableLabel={projectsT.unavailable_label}

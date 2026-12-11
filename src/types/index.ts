@@ -1,5 +1,17 @@
 // ─── Tipos compartidos del portfolio ───────────────────────────────────────
 
+import type { Language } from "../context/LanguageContext";
+
+export interface LocalizedString {
+  es: string;
+  en: string;
+}
+
+export interface TaggedText {
+  text: string;
+  lang: Language;
+}
+
 export interface SkillIcon {
   /** SVG path(s) para el icono */
   paths: string[];
@@ -24,7 +36,7 @@ export interface SkillCategory {
 export interface Project {
   title: string;
   description: string;
-  tags: string[];
+  tags: (string | LocalizedString)[];
   github: string | null;
   demo: string | null;
 }

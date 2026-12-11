@@ -1,15 +1,17 @@
 // ─── Experiencia Laboral ──────────────────────────────────────────────────────
 // Para agregar una experiencia: añade un objeto al array.
 
+import type { LocalizedString } from "../types";
+
 export interface ExperienceItem {
-  role:     { es: string; en: string };
+  role:     LocalizedString;
   company:  string;
-  type:     { es: string; en: string };
-  period:   { es: string; en: string };
-  duration: { es: string; en: string };
-  location: { es: string; en: string };
-  bullets:  { es: string; en: string }[];
-  tags:     string[];
+  type:     LocalizedString;
+  period:   LocalizedString;
+  duration: LocalizedString;
+  location: LocalizedString;
+  bullets:  LocalizedString[];
+  tags:     (string | LocalizedString)[];
 }
 
 export const experience: ExperienceItem[] = [
@@ -41,7 +43,18 @@ export const experience: ExperienceItem[] = [
         en: "Evolution and optimization of existing solutions, plus new features for clients' business challenges.",
       },
     ],
-    tags: ["Odoo 17/18/19", "Python", "ORM", "XML", "QWeb", "OWL", "PostgreSQL", "Git", "Integraciones", "QA"],
+    tags: [
+      "Odoo 17/18/19",
+      "Python",
+      "ORM",
+      "XML",
+      "QWeb",
+      "OWL",
+      "PostgreSQL",
+      "Git",
+      { es: "Integraciones", en: "Integrations" },
+      "QA",
+    ],
   },
   {
     role:     { es: "Asistente Técnico", en: "Technical Assistant" },
@@ -68,6 +81,11 @@ export const experience: ExperienceItem[] = [
         en: "Direct communication with users for issue resolution and operational continuity.",
       },
     ],
-    tags: ["Soporte técnico", "Resolución de problemas", "Atención a usuarios", "Gestión de tickets"],
+    tags: [
+      { es: "Soporte técnico", en: "Technical Support" },
+      { es: "Resolución de problemas", en: "Problem Solving" },
+      { es: "Atención a usuarios", en: "User Support" },
+      { es: "Gestión de tickets", en: "Ticket Management" },
+    ],
   },
 ];

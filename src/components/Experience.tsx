@@ -80,17 +80,21 @@ export default function Experience() {
 
                 {/* Tags */}
                 <div className="mt-5 flex flex-wrap gap-1.5">
-                  {item.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-xs px-2.5 py-0.5 rounded-full
-                                 bg-zinc-100 dark:bg-zinc-800
-                                 text-zinc-600 dark:text-zinc-400
-                                 border border-zinc-200 dark:border-zinc-700"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                  {item.tags.map((tag) => {
+                    const label = typeof tag === "string" ? tag : tag[language];
+                    const key = typeof tag === "string" ? tag : tag.es;
+                    return (
+                      <span
+                        key={key}
+                        className="text-xs px-2.5 py-0.5 rounded-full
+                                   bg-zinc-100 dark:bg-zinc-800
+                                   text-zinc-600 dark:text-zinc-400
+                                   border border-zinc-200 dark:border-zinc-700"
+                      >
+                        {label}
+                      </span>
+                    );
+                  })}
                 </div>
 
               </div>

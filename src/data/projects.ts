@@ -9,7 +9,7 @@ export const projects: Project[] = [
     title: "Kutral",
     description:
       "Bot de Discord multifuncional con arquitectura modular. Integra Inteligencia Artificial Autónoma (Llama 3) capaz de ejecutar herramientas por sí sola (Tool Calling), sistema de música avanzado, mecánicas de experiencia (XP), comandos de asistente personal y moderación con persistencia de datos en SQLite.",
-    tags: ["Python", "discord.py", "IA", "Llama 3", "Groq API", "SQLite", "Bot"],
+    tags: ["Python", "discord.py", { es: "IA", en: "AI" }, "Llama 3", "Groq API", "SQLite", "Bot"],
     github: "https://github.com/AAMoralesC/Kutral",
     demo: null,
   },
@@ -24,7 +24,7 @@ export const projects: Project[] = [
     title: "CiberPyme",
     description:
       "Plataforma web de diagnóstico de ciberseguridad para PYMES. Incluye checklist dinámico con puntaje por categoría, análisis automático de brechas mediante OpenAI API, generación de reportes ejecutivos en PDF, autenticación y control de acceso por roles.",
-    tags: ["Laravel", "PHP", "MySQL", "API REST", "OpenAI API", "Autenticación", "Roles"],
+    tags: ["Laravel", "PHP", "MySQL", "API REST", "OpenAI API", { es: "Autenticación", en: "Authentication" }, "Roles"],
     github: "https://github.com/AAMoralesC/CiberPyme",
     demo: null,
   },
@@ -32,7 +32,7 @@ export const projects: Project[] = [
     title: "Ferremas",
     description:
       "E-commerce funcional con catálogo de productos, carrito de compras y checkout. Integra una API de pasarela de pagos y la API del Banco Central para conversión de precios a USD en tiempo real.",
-    tags: ["PHP", "Laravel", "MySQL", "API REST", "Pasarela de pagos"],
+    tags: ["PHP", "Laravel", "MySQL", "API REST", { es: "Pasarela de pagos", en: "Payment Gateway" }],
     github: "https://github.com/AAMoralesC/Ferremas",
     demo: null,
   },
@@ -40,7 +40,7 @@ export const projects: Project[] = [
     title: "CodigoTrauma",
     description:
       "Sistema web de gestión enfocado en arquitectura limpia y separación de responsabilidades. Aplica fuertemente principios de diseño modular y el patrón MVC para asegurar que el código sea mantenible, escalable y robusto a largo plazo.",
-    tags: ["TypeScript", "API REST", "Arquitectura de Software", "MVC"],
+    tags: ["TypeScript", "API REST", { es: "Arquitectura de Software", en: "Software Architecture" }, "MVC"],
     github: "https://github.com/AAMoralesC/CodigoTrauma",
     demo: null,
   },
