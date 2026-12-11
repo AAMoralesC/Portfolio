@@ -158,47 +158,6 @@ const Projects = () => {
         {projectsT.subheading}
       </motion.p>
 
-      {/* ── Área de tarjetas ── */}
-      <div className="relative overflow-hidden">
-        <AnimatePresence mode="wait" custom={direction}>
-          <motion.div
-            key={page}
-            custom={direction}
-            variants={shouldReduceMotion ? reducedSlideVariants : slideVariants}
-            initial="enter"
-            animate="center"
-            exit="exit"
-            transition={{ duration: shouldReduceMotion ? 0.15 : 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="grid grid-cols-1 sm:grid-cols-2 gap-4"
-          >
-            {visible.map((project, i) => (
-              <ProjectCard
-                key={project.title}
-                project={project}
-                index={page * pageSize + i}
-                projectDescriptions={t.projectDescriptions}
-                comingSoon={projectsT.coming_soon}
-                unavailableLabel={projectsT.unavailable_label}
-              />
-            ))}
-          </motion.div>
-        </AnimatePresence>
-      </div>
-
-      {/* ── Controles: flechas + puntos ── */}
-      <div className="flex items-center justify-between gap-4 mt-5">
-
-        <button
-          type="button"
-          onClick={prev}
-          aria-label={projectsT.prev_page}
-          className="flex items-center justify-center w-10 h-10 rounded-xl
-                     border border-zinc-200 dark:border-zinc-700
-                     bg-white/80 dark:bg-zinc-900/60
-                     text-zinc-600 dark:text-zinc-400
-                     hover:border-indigo-400 hover:text-indigo-500
-                     dark:hover:border-indigo-500 dark:hover:text-indigo-400
-                     transition-all duration-200"
       {/* ── Carrusel de proyectos ── */}
       <div
         role="region"
@@ -214,24 +173,6 @@ const Projects = () => {
           {hasInteracted ? projectsT.page_status(page + 1, totalPages) : ""}
         </div>
 
-        <button
-          type="button"
-          onClick={next}
-          aria-label={projectsT.next_page}
-          className="flex items-center justify-center w-10 h-10 rounded-xl
-                     border border-zinc-200 dark:border-zinc-700
-                     bg-white/80 dark:bg-zinc-900/60
-                     text-zinc-600 dark:text-zinc-400
-                     hover:border-indigo-400 hover:text-indigo-500
-                     dark:hover:border-indigo-500 dark:hover:text-indigo-400
-                     transition-all duration-200"
-        >
-          <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none"
-               stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
-               aria-hidden="true">
-            <path d="M9 18l6-6-6-6" />
-          </svg>
-        </button>
         {/* ── Área de tarjetas ── */}
         <div className="relative overflow-hidden">
           <AnimatePresence mode="wait" custom={direction}>
@@ -273,7 +214,7 @@ const Projects = () => {
                        hover:border-indigo-400 hover:text-indigo-500
                        dark:hover:border-indigo-500 dark:hover:text-indigo-400
                        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:focus-visible:ring-indigo-400
-                       transition-all duration-200 backdrop-blur-sm"
+                       transition-all duration-200"
           >
             <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" aria-hidden="true"
                  stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -317,7 +258,7 @@ const Projects = () => {
                        hover:border-indigo-400 hover:text-indigo-500
                        dark:hover:border-indigo-500 dark:hover:text-indigo-400
                        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:focus-visible:ring-indigo-400
-                       transition-all duration-200 backdrop-blur-sm"
+                       transition-all duration-200"
           >
             <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" aria-hidden="true"
                  stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
